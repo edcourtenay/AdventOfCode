@@ -1,56 +1,69 @@
 # Extension Methods Organization
 
-The extension methods have been reorganized from a single monolithic `EnumerableExtensions.cs` file into focused, cohesive classes organized in the `Extensions` folder.
+The extension methods are organized from a single monolithic `EnumerableExtensions.cs` file into focused, cohesive classes organized in the `Extensions` folder.
 
-## New Structure
+## Structure
 
 ### 📂 Extensions Folder (`src/AdventOfCode.Solutions/Extensions/`)
 
-#### 1. **ArrayExtensions.cs**
-- **Purpose**: Array-specific operations
-- **Methods**:
-  - `Permutations()` - Generates all permutations of an array
+All classes live in the `AdventOfCode.Solutions.Extensions` namespace.
 
-#### 2. **StringExtensions.cs**
+#### 1. **StringExtensions.cs**
 - **Purpose**: String manipulation and parsing
 - **Methods**:
-  - `ToLines()` - Splits string into lines
+  - `ToLines()` - Splits string into lines (handles `\n`, `\r`, and `\r\n`)
   - `ToLines<T>(Func<string, T>)` - Parses each line using selector
   - `ToLines<TResult>(Func<string, int, TResult>)` - Parses lines with index
 
-#### 3. **ChunkingExtensions.cs**
+#### 2. **ChunkingExtensions.cs**
 - **Purpose**: Breaking sequences into chunks
 - **Methods**:
-  - `Chunk(int)` - Splits sequence into fixed-size chunks
   - `ChunkBy(Func<T, bool>)` - Splits sequence using predicate
   - `ToSequences(Func<T, bool>)` - Groups elements into sequences
 
-#### 4. **WindowingExtensions.cs**
+#### 3. **WindowingExtensions.cs**
 - **Purpose**: Sliding window and pairwise operations
 - **Methods**:
   - `Window(int, bool)` - Non-overlapping windows
   - `SlidingWindow(int)` - Overlapping sliding windows
   - `Pairwise()` - Creates pairs of consecutive elements
 
-#### 5. **AggregationExtensions.cs**
+#### 4. **AggregationExtensions.cs**
 - **Purpose**: Aggregation and reduction operations
 - **Methods**:
   - `MinMax()` - Finds both min and max in one pass
   - `MinMax(IComparer<T>)` - With custom comparer
   - `MinMaxBy<TValue>(Func<T, TValue>)` - Projects then finds min/max
 
-#### 6. **CombinatorialExtensions.cs**
+#### 5. **CombinatorialExtensions.cs**
 - **Purpose**: Combinatorial operations
 - **Methods**:
   - `Combinations(int)` - Generates all combinations of specified width
+  - `Permutations()` - Generates all permutations of a sequence
 
-#### 7. **SequenceExtensions.cs**
+#### 6. **SequenceExtensions.cs**
 - **Purpose**: General sequence operations
 - **Methods**:
-  - `Flatten(Func<T, IEnumerable<T>>)` - Recursive flattening
+  - `Flatten(Func<T, IEnumerable<T>>)` - Recursive flattening (iterative, post-order)
   - `TakeUntil(Func<T, bool>)` - Takes elements until predicate is true
   - `Pivot()` - Transposes 2D sequences
   - `ToEnumerable<T>()` - Converts single item to enumerable
+
+#### 7. **RangeExtensions.cs**
+- **Purpose**: Interval arithmetic on `(T from, T to)` tuples of integer types
+- **Methods**:
+  - `Contains(T)` - Value-in-range check
+  - `Intersects((T, T))` - Overlap check
+  - `ExcludeRange((T, T))` - Subtracts one range from another (single range)
+  - `ExcludeRange((T, T))` / `ExcludeRanges(IEnumerable<(T, T)>)` - Subtracts from a sequence of ranges (sorted sweep, non-mutating)
+  - `Merge()` - Merges overlapping/adjacent ranges (non-mutating)
+  - `RangeLength()` - Inclusive length, overflow-safe where possible
+
+## Conventions
+
+- Argument validation (`size`, `width`) throws eagerly, even though the returned sequences are lazy.
+- Operations that sort internally always work on copies — caller-supplied arrays are never mutated.
+- Empty input sequences never throw from aggregation-free operations; `MinMax` throws on empty input, matching LINQ behavior.
 
 ## Benefits of This Organization
 
@@ -64,35 +77,12 @@ Related methods are grouped together, making it easier to:
 - Understand dependencies
 
 ### ✅ Cleaner Code Structure
-- Smaller files (20-60 lines each vs 270+ lines)
+- Small, focused files
 - Single Responsibility Principle
 - Easier to review and test
 
 ### ✅ Logical Grouping
 Methods are organized by:
-- **Data type** (Array, String)
+- **Data type** (String)
 - **Operation type** (Chunking, Windowing, Aggregation)
-- **Purpose** (Combinatorial, Sequence manipulation)
-
-## Migration Notes
-
-- All extension methods remain in the `AdventOfCode.Solutions` namespace
-- No changes required in consuming code
-- All existing functionality preserved
-- Build and tests pass successfully
-
-## File Sizes
-
-| File | Lines | Purpose |
-|------|-------|---------|
-| `ArrayExtensions.cs` | 30 | Array permutations |
-| `StringExtensions.cs` | 18 | String parsing |
-| `ChunkingExtensions.cs` | 57 | Sequence chunking |
-| `WindowingExtensions.cs` | 60 | Windowing operations |
-| `AggregationExtensions.cs` | 64 | Min/Max operations |
-| `CombinatorialExtensions.cs` | 39 | Combinations |
-| `SequenceExtensions.cs` | 46 | General sequences |
-| **Total** | **314** | *vs 277 in original* |
-
-*Note: Slight increase due to better formatting and organization*
-
+- **Purpose** (Combinatorial, Sequence manipulation, Range arithmetic)

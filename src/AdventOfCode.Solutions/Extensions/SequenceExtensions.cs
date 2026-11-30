@@ -2,11 +2,30 @@ using System.Runtime.CompilerServices;
 
 namespace AdventOfCode.Solutions.Extensions;
 
+/// <summary>
+/// Provides extension methods for general sequence operations: recursive flattening,
+/// predicate-bounded taking, transposition, and single-item sequences.
+/// </summary>
 public static class SequenceExtensions
 {
     extension<T>(IEnumerable<T> source)
     {
-        // Post-order flatten of a forest (children first, then node) without recursion or repeated materialization
+        /// <summary>
+        /// Flattens a forest represented by <paramref name="source"/> and <paramref name="children"/>
+        /// depth-first with post-order semantics (children before their parent), without recursion.
+        /// </summary>
+        /// <typeparam name="T">The type of the tree nodes.</typeparam>
+        /// <param name="source">The root nodes of the forest.</param>
+        /// <param name="children">
+        /// A function returning the direct children of a node. May return <see langword="null"/> or an
+        /// empty sequence for leaves, in which case the node is yielded immediately.
+        /// </param>
+        /// <returns>All nodes of the forest in post-order: a node is yielded after all of its descendants.</returns>
+        /// <exception cref="ArgumentNullException">Thrown when <paramref name="children"/> is <see langword="null"/>.</exception>
+        /// <remarks>
+        /// Implemented with an explicit stack of enumerators, so arbitrarily deep forests cannot overflow
+        /// the call stack. All child enumerators are disposed even if enumeration stops early.
+        /// </remarks>
         public IEnumerable<T> Flatten(Func<T, IEnumerable<T>> children)
         {
             if (children is null) throw new ArgumentNullException(nameof(children));
@@ -57,6 +76,21 @@ public static class SequenceExtensions
             }
         }
 
+        /// <summary>
+        /// Yields elements from the start of the sequence, <b>including</b> the first element that
+        /// matches <paramref name="predicate"/>, then stops.
+        /// </summary>
+        /// <typeparam name="T">The type of the elements of <paramref name="source"/>.</typeparam>
+        /// <param name="source">The sequence to take from.</param>
+        /// <param name="predicate">A function that determines the (inclusive) stopping element.</param>
+        /// <returns>
+        /// All elements up to and including the first match of <paramref name="predicate"/>.
+        /// If no element matches, the entire sequence is returned.
+        /// </returns>
+        /// <remarks>
+        /// Unlike <see cref="Enumerable.TakeWhile{TSource}(IEnumerable{TSource}, Func{TSource,bool})"/>,
+        /// the terminating element is included in the result.
+        /// </remarks>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public IEnumerable<T> TakeUntil(Func<T, bool> predicate)
         {
@@ -72,6 +106,19 @@ public static class SequenceExtensions
 
     extension<T>(IEnumerable<IEnumerable<T>> source)
     {
+        /// <summary>
+        /// Transposes a two-dimensional sequence: rows become columns and columns become rows.
+        /// </summary>
+        /// <typeparam name="T">The type of the elements.</typeparam>
+        /// <param name="source">A sequence of rows, each a sequence of the same length.</param>
+        /// <returns>
+        /// A sequence of rows (each a <typeparamref name="T"/> array) representing the transpose of
+        /// <paramref name="source"/>. Enumeration stops at the shortest inner sequence.
+        /// </returns>
+        /// <remarks>
+        /// All inner enumerators are created up front and disposed when enumeration completes or stops early.
+        /// An empty outer sequence yields an empty result.
+        /// </remarks>
         public IEnumerable<IEnumerable<T>> Pivot()
         {
             var enumerators = source.Select(e => e.GetEnumerator()).ToArray();
@@ -103,9 +150,14 @@ public static class SequenceExtensions
         }
     }
 
+    /// <summary>
+    /// Wraps a single item in a single-element <see cref="IEnumerable{T}"/> sequence.
+    /// </summary>
+    /// <typeparam name="T">The type of the item.</typeparam>
+    /// <param name="item">The item to wrap.</param>
+    /// <returns>A sequence containing exactly <paramref name="item"/>.</returns>
     public static IEnumerable<T> ToEnumerable<T>(this T item)
     {
         yield return item;
     }
 }
-

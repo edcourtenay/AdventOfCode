@@ -121,6 +121,30 @@ public class WindowingExtensionsTest
         windows[2].Should().Equal(3);
     }
 
+    [Fact(DisplayName = "Window should throw for size less than 1")]
+    public void WindowInvalidSizeTest()
+    {
+        int[] numbers = [1, 2, 3];
+
+        var act = () => numbers.Window(0);
+        act.Should().Throw<ArgumentOutOfRangeException>();
+
+        act = () => numbers.Window(-1);
+        act.Should().Throw<ArgumentOutOfRangeException>();
+    }
+
+    [Fact(DisplayName = "SlidingWindow should throw for size less than 1")]
+    public void SlidingWindowInvalidSizeTest()
+    {
+        int[] numbers = [1, 2, 3];
+
+        var act = () => numbers.SlidingWindow(0);
+        act.Should().Throw<ArgumentOutOfRangeException>();
+
+        act = () => numbers.SlidingWindow(-1);
+        act.Should().Throw<ArgumentOutOfRangeException>();
+    }
+
     [Fact(DisplayName = "Pairwise should create consecutive pairs")]
     public void PairwiseTest()
     {

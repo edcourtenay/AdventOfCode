@@ -2,10 +2,27 @@ using System.Runtime.CompilerServices;
 
 namespace AdventOfCode.Solutions.Extensions;
 
+/// <summary>
+/// Provides extension methods for parsing strings into lines and converting them to typed sequences.
+/// </summary>
 public static class StringExtensions
 {
     extension(string input)
     {
+        /// <summary>
+        /// Splits the string into lines, handling <c>"\n"</c>, <c>"\r"</c>, and <c>"\r\n"</c> line breaks.
+        /// </summary>
+        /// <param name="input">The string to split. May be empty.</param>
+        /// <returns>
+        /// An <see cref="IEnumerable{T}"/> of lines with line breaks removed.
+        /// Empty lines between consecutive breaks are preserved. A trailing line break
+        /// does not produce a final empty line. An empty input yields no lines.
+        /// </returns>
+        /// <exception cref="ArgumentNullException">Thrown when enumeration begins and <paramref name="input"/> is <see langword="null"/>.</exception>
+        /// <remarks>
+        /// This method is implemented with <see cref="ReadOnlySpan{T}"/>-based searching for performance
+        /// and is lazy — lines are produced as the returned sequence is enumerated.
+        /// </remarks>
         public IEnumerable<string> ToLines()
         {
             ArgumentNullException.ThrowIfNull(input);
@@ -47,13 +64,34 @@ public static class StringExtensions
             }
         }
 
+        /// <summary>
+        /// Splits the string into lines and projects each line to a new value using <paramref name="selector"/>.
+        /// </summary>
+        /// <typeparam name="T">The type of the projected values.</typeparam>
+        /// <param name="input">The string to split into lines.</param>
+        /// <param name="selector">A transform function to apply to each line.</param>
+        /// <returns>A sequence of values produced by applying <paramref name="selector"/> to each line of <paramref name="input"/>.</returns>
+        /// <exception cref="ArgumentNullException">Thrown when <paramref name="selector"/> is <see langword="null"/>.</exception>
+        /// <remarks>Equivalent to <c>input.ToLines().Select(selector)</c>.</remarks>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public IEnumerable<T> ToLines<T>(Func<string, T> selector) =>
             input.ToLines().Select(selector ?? throw new ArgumentNullException(nameof(selector)));
 
+        /// <summary>
+        /// Splits the string into lines and projects each line, together with its zero-based index, to a new value.
+        /// </summary>
+        /// <typeparam name="TResult">The type of the projected values.</typeparam>
+        /// <param name="input">The string to split into lines.</param>
+        /// <param name="selector">
+        /// A transform function to apply to each line and its zero-based index within the sequence of lines.
+        /// </param>
+        /// <returns>
+        /// A sequence of values produced by applying <paramref name="selector"/> to each line and its index.
+        /// </returns>
+        /// <exception cref="ArgumentNullException">Thrown when <paramref name="selector"/> is <see langword="null"/>.</exception>
+        /// <remarks>Equivalent to <c>input.ToLines().Select(selector)</c>.</remarks>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public IEnumerable<TResult> ToLines<TResult>(Func<string, int, TResult> selector) =>
             input.ToLines().Select(selector ?? throw new ArgumentNullException(nameof(selector)));
     }
 }
-

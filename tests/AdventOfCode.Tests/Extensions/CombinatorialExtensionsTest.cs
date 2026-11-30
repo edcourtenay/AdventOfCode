@@ -47,6 +47,18 @@ public class CombinatorialExtensionsTest
         combinations.Should().ContainEquivalentOf(new[] { 3 });
     }
 
+    [Fact(DisplayName = "Combinations should throw for width less than 1")]
+    public void CombinationsInvalidWidthTest()
+    {
+        int[] numbers = [1, 2, 3];
+
+        var act = () => numbers.Combinations(0);
+        act.Should().Throw<ArgumentOutOfRangeException>();
+
+        act = () => numbers.Combinations(-1);
+        act.Should().Throw<ArgumentOutOfRangeException>();
+    }
+
     [Fact(DisplayName = "Combinations of full width should return one combination")]
     public void CombinationsFullWidthTest()
     {

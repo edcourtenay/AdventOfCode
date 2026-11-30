@@ -160,4 +160,29 @@ public class RangeExtensionsTest
         var result = source.ExcludeRanges(exclude).ToArray();
         result.Should().BeEquivalentTo([(1, 10), (20, 30)]);
     }
+
+    [Fact(DisplayName = "Merge should not mutate the source array")]
+    public void MergeDoesNotMutateSourceTest()
+    {
+        Range[] ranges = [(9, 11), (1, 3), (5, 7)];
+        Range[] original = [(9, 11), (1, 3), (5, 7)];
+
+        _ = ranges.Merge().ToArray();
+
+        ranges.Should().Equal(original);
+    }
+
+    [Fact(DisplayName = "ExcludeRanges should not mutate the source or exclude arrays")]
+    public void ExcludeRangesDoesNotMutateSourceTest()
+    {
+        Range[] source = [(9, 11), (1, 3), (5, 7)];
+        Range[] sourceOriginal = [(9, 11), (1, 3), (5, 7)];
+        Range[] exclude = [(10, 12), (2, 4)];
+        Range[] excludeOriginal = [(10, 12), (2, 4)];
+
+        _ = source.ExcludeRanges(exclude).ToArray();
+
+        source.Should().Equal(sourceOriginal);
+        exclude.Should().Equal(excludeOriginal);
+    }
 }
