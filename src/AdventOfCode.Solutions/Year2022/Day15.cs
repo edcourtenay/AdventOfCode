@@ -65,7 +65,7 @@ public partial class Day15 : IPuzzle
 
     private static IEnumerable<(int start, int end)> MergeRanges(IEnumerable<(int start, int end)> ranges)
     {
-        var sortedRanges = new SortedSet<(int start, int end)>(ranges, RangeComparer);
+        SortedSet<(int start, int end)> sortedRanges = [with(comparer: RangeComparer), .. ranges];
 
         (int start, int end)? currentMergedRange = null;
 

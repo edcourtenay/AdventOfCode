@@ -35,9 +35,8 @@ public class Day05 : IPuzzle
         var seedRangeLength = seedRange.Length;
         var valueRanges = categoryMap as ValueRange[] ?? categoryMap.ToArray();
 
-        while (seedRangeLength != 0)
+        seedRange: while (seedRangeLength != 0)
         {
-            bool found = false;
             long bestDistance = seedRangeLength;
 
             foreach (ValueRange valueRange in valueRanges)
@@ -51,19 +50,13 @@ public class Day05 : IPuzzle
 
                     seedRangeStart += remainder;
                     seedRangeLength -= remainder;
-                    found = true;
-                    break;
+                    continue seedRange;
                 }
 
                 if (valueRange.Source > seedRangeStart)
                 {
                     bestDistance = Math.Min(valueRange.Source - seedRangeStart, bestDistance);
                 }
-            }
-
-            if (found)
-            {
-                continue;
             }
 
             var handle = Math.Min(bestDistance, seedRangeLength);
