@@ -4,12 +4,6 @@ namespace AdventOfCode.Solutions;
 
 public readonly record struct Point<T>(T X, T Y) where T : ISignedNumber<T>
 {
-    public void Deconstruct(out T x, out T y)
-    {
-        x = X;
-        y = Y;
-    }
-
     public static Direction<T> operator -(Point<T> p1, Point<T> p2) => new(p1.X - p2.X, p1.Y - p2.Y);
     public static Direction<T> operator +(Point<T> p1, Point<T> p2) => new(p1.X + p2.X, p1.Y + p2.Y);
 

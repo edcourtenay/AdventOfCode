@@ -1,6 +1,8 @@
 ﻿using AdventOfCode;
 using AdventOfCode.Configuration;
 using AdventOfCode.EnvFile;
+using AdventOfCode.Execution;
+using AdventOfCode.Presentation;
 
 using Cocona;
 
@@ -9,6 +11,8 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Options;
+
+using Spectre.Console;
 
 var builder = CoconaApp.CreateBuilder();
 
@@ -43,6 +47,11 @@ builder.Host
             .Bind(context.Configuration)
             .ValidateOnStart();
 
+        services.AddSingleton<IAnsiConsole>(AnsiConsole.Console);
+        services.AddSingleton<TimeProvider>(TimeProvider.System);
+        services.AddSingleton<PuzzleRunner>();
+        services.AddSingleton<ExpectedResults>();
+        services.AddSingleton<ConsoleReporter>();
         services.AddSingleton<Application>();
     });
 

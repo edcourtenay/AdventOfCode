@@ -107,8 +107,6 @@ public class PuzzleSourceGenerator : IIncrementalGenerator
 
         sb.AppendLine("    };");
         sb.AppendLine();
-        sb.AppendLine("    public static IReadOnlyList<PuzzleContainer> AllPuzzles => _allPuzzles;");
-        sb.AppendLine();
         sb.AppendLine("    public static IEnumerable<PuzzleContainer> GetPuzzles(int year, int? day)");
         sb.AppendLine("    {");
         sb.AppendLine("        return _allPuzzles");

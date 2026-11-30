@@ -1,4 +1,6 @@
-﻿using Cocona;
+﻿using System.ComponentModel.DataAnnotations;
+
+using Cocona;
 
 using JetBrains.Annotations;
 
@@ -21,6 +23,7 @@ public record ApplicationParameters : ICommandParameterSet
 
     [Option(Description = "Number of times to run each puzzle")]
     [HasDefaultValue]
+    [Range(1, int.MaxValue, ErrorMessage = "Iterations must be at least 1")]
     public int Iterations { get; init; } = 1;
 
     [Option(Description = "Hide results from runs")]
