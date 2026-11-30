@@ -7,14 +7,14 @@ public partial class Day04 : IPuzzle
 {
     private readonly Regex _lineRegex = LineRegex();
 
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         return GetValidRooms(input)
             .Select(tuple => tuple.sectorid)
             .Sum();
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         return GetValidRooms(input)
             .Select(tuple => (room: Decrypt(tuple.room, tuple.sectorid), tuple.sectorid))

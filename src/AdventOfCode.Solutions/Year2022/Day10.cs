@@ -5,7 +5,7 @@ namespace AdventOfCode.Solutions.Year2022;
 [Description("Cathode-Ray Tube")]
 public class Day10 : IPuzzle
 {
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         return ProcessInstructions(input.ToLines())
             .Select((x, i) => (x, i: i + 1))
@@ -13,7 +13,7 @@ public class Day10 : IPuzzle
             .Sum(tuple => tuple.x * tuple.i);
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         var registers = ProcessInstructions(input.ToLines());
 

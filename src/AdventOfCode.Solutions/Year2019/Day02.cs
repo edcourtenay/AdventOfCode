@@ -3,7 +3,7 @@
 [Description("1202 Program Alarm")]
 public class Day02 : IPuzzle
 {
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         var program = input.Split(',').Select(int.Parse).ToArray();
         program[1] = 12;
@@ -14,7 +14,7 @@ public class Day02 : IPuzzle
         return program[0];
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         var baseProgram = input.Split(',').Select(int.Parse).ToArray();
         var program = new int[baseProgram.Length];

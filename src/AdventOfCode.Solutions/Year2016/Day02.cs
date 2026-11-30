@@ -5,12 +5,12 @@ namespace AdventOfCode.Solutions.Year2016;
 [Description("Bathroom Security")]
 public class Day02 : IPuzzle
 {
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         return FindCombination(input, (1, 1), IsKeyValid1, SquarePad);
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         return FindCombination(input, (0, 2), IsKeyValid2, DiamondPad);
     }

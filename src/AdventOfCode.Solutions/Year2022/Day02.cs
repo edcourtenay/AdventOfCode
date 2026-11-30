@@ -5,12 +5,12 @@ public class Day02 : IPuzzle
 {
     private static readonly LinkedList<Choice> Choices = new([Choice.Rock, Choice.Paper, Choice.Scissors]);
 
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         return Execute(input, line => (Player: Translate(line[2]), Opponent: Translate(line[0])));
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         return Execute(input, line => (Player: GetStrategy(line[2], Translate(line[0])), Opponent: Translate(line[0])));
     }

@@ -3,7 +3,7 @@ namespace AdventOfCode.Solutions.Year2024;
 [Description("Print Queue")]
 public class Day05 : IPuzzle
 {
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         var (comparer, pages) = Parse(input.ToLines());
 
@@ -12,7 +12,7 @@ public class Day05 : IPuzzle
             .Sum(x => int.Parse(x[x.Length / 2]));
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         var (comparer, pages) = Parse(input.ToLines());
         

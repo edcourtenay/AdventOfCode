@@ -5,7 +5,7 @@ namespace AdventOfCode.Solutions.Year2023;
 [Description("Aplenty")]
 public sealed class Day19 : IPuzzle
 {
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         (List<Workflow> workflows, List<Part> parts) = ParseData(input);
 
@@ -27,7 +27,7 @@ public sealed class Day19 : IPuzzle
             .Sum(data => data.X + data.M + data.A + data.S);
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         (List<Workflow> workflows, _) = ParseData(input);
 

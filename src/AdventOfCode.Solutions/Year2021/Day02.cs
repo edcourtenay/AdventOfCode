@@ -3,7 +3,7 @@
 [Description("Dive!")]
 public class Day02 : IPuzzle
 {
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         var parsed = input
             .ToLines(line => line.Split(' ').ToArray()).Select(seg => new { Command = seg[0], Unit = Convert.ToInt32((string?)seg[1]) });
@@ -20,7 +20,7 @@ public class Day02 : IPuzzle
         return pos.horizontal * pos.depth;
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         var parsed = input
             .ToLines(line => line.Split(' ').ToArray()).Select(seg => new { Command = seg[0], Unit = Convert.ToInt32((string?)seg[1]) });

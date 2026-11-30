@@ -3,10 +3,10 @@
 [Description("Chronal Calibration")]
 public class Day01 : IPuzzle
 {
-    public object Part1(string input) =>
+    public PuzzleResult Part1(string input) =>
         ((IEnumerable<int>)input.ToLines(int.Parse)).Sum();
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         var linkedList = new LinkedList<int>(input.ToLines(int.Parse));
         var set = new HashSet<int>();

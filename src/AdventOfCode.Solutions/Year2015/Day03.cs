@@ -6,7 +6,7 @@ namespace AdventOfCode.Solutions.Year2015;
 [Description("Perfectly Spherical Houses in a Vacuum")]
 public class Day03 : IPuzzle
 {
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         var santa = Point.Zero;
         HashSet<Point> positions = [santa];
@@ -19,7 +19,7 @@ public class Day03 : IPuzzle
         return positions.Count;
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         var santa = Point.Zero;
         var robot = Point.Zero;

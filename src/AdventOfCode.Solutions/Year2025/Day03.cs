@@ -3,11 +3,11 @@
 [Description("Lobby")]
 public class Day03: IPuzzle
 {
-    public object Part1(string input) =>
+    public PuzzleResult Part1(string input) =>
         input.ToLines(s => CalculateJoltage(s, 2))
             .Aggregate(0UL, (sum, val) => sum + val);
 
-    public object Part2(string input) =>
+    public PuzzleResult Part2(string input) =>
         input.ToLines(s => CalculateJoltage(s, 12))
             .Aggregate(0UL, (sum, val) => sum + val);
 

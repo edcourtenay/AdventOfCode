@@ -7,7 +7,7 @@ public class Day21 : IPuzzle
 {
     private const string HumanKey = "humn";
 
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         var dict = ParseInput(input);
 
@@ -20,7 +20,7 @@ public class Day21 : IPuzzle
         return i;
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         var dict = ParseInput(input);
 

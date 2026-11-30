@@ -8,14 +8,14 @@ public partial class Day04 : IPuzzle
     [GeneratedRegex(@"Card\s+(?'card'\d+):(?'foo'\s+\d+)*\s\|(?'bar'\s+\d+)*", RegexOptions.Compiled)]
     private static partial Regex MyRegex();
 
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         return input.ToLines()
             .Select(ParseLine)
             .Sum(card => card.Points);
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         var cards = input.ToLines()
             .Select(ParseLine)

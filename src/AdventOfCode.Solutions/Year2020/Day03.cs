@@ -3,14 +3,14 @@
 [Description("Toboggan Trajectory")]
 public class Day03 : IPuzzle
 {
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         var charsEnumerable = input.ToLines(s => s.ToCharArray()).ToArray();
         var locationContents = GetLocationContents(charsEnumerable, (3, 1)).ToArray();
         return locationContents.Count(c => c == '#');
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         var gradients = new[] { (1, 1), (3, 1), (5, 1), (7, 1), (1, 2) };
 

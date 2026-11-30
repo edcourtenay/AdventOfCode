@@ -3,7 +3,7 @@ namespace AdventOfCode.Solutions.Year2023;
 [Description("If You Give A Seed A Fertilizer")]
 public class Day05 : IPuzzle
 {
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         (IEnumerable<SeedRange> seeds, IEnumerable<IEnumerable<ValueRange>> categoryMaps) = Parse(input,
             longs => longs.Select(l => new SeedRange(l, 1L)));
@@ -11,7 +11,7 @@ public class Day05 : IPuzzle
         return Solve(seeds, categoryMaps);
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         (IEnumerable<SeedRange> seeds, IEnumerable<IEnumerable<ValueRange>> categoryMaps) = Parse(input,
             longs => longs.Window(2)

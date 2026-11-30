@@ -4,12 +4,12 @@ namespace AdventOfCode.Execution;
 
 public sealed class PuzzleRunner(TimeProvider timeProvider)
 {
-    public PartRun Run(Func<IPuzzle, object> part, IPuzzle puzzle, int iterations)
+    public PartRun Run(Func<IPuzzle, PuzzleResult> part, IPuzzle puzzle, int iterations)
     {
         try
         {
             var totalMicroseconds = 0d;
-            object result = string.Empty;
+            PuzzleResult result = string.Empty;
 
             for (var i = 0; i < iterations; i++)
             {
@@ -26,10 +26,13 @@ public sealed class PuzzleRunner(TimeProvider timeProvider)
         }
     }
 
-    private static PartOutcome Classify(object result) =>
+    private static PartOutcome Classify(PuzzleResult result) =>
         result switch
         {
             string s when string.IsNullOrEmpty(s) => new Incomplete(),
-            _ => new PartValue(result.ToString() ?? string.Empty)
+            string s => new PartValue(s),
+            int i => new PartValue(i.ToString()),
+            long l => new PartValue(l.ToString()),
+            ulong u => new PartValue(u.ToString())
         };
 }

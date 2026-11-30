@@ -5,12 +5,12 @@ public class Day02 : IPuzzle {
     private static readonly Func<(int Min, int Max), int> Subtract = line => line.Max - line.Min;
     private static readonly Func<(int Min, int Max), int> Divide = line => line.Max / line.Min;
 
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         return Process(input, line => line.MinMax(), Subtract);
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         return Process(input, FindDivisiblePair, Divide);
     }

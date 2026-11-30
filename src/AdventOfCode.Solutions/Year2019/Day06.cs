@@ -3,7 +3,7 @@ namespace AdventOfCode.Solutions.Year2019;
 [Description("Universal Orbit Map")]
 public class Day06 : IPuzzle
 {
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         var pairs = ParseInput(input);
         var root = BuildTree(pairs);
@@ -12,7 +12,7 @@ public class Day06 : IPuzzle
         return depths.Values.Sum(x => x.Depth);
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         var pairs = ParseInput(input);
         var root = BuildTree(pairs);

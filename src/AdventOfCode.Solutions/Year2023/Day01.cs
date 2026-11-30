@@ -10,12 +10,12 @@ public partial class Day01 : IPuzzle
     [GeneratedRegex(NumbersExpression, RegexOptions.Compiled )]
     private static partial Regex NumbersRegex();
 
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         return input.ToLines(ParseLine1).Sum();
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         return input.ToLines(ParseLine2).Sum();
     }

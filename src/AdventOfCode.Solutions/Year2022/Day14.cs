@@ -5,11 +5,11 @@ namespace AdventOfCode.Solutions.Year2022;
 [Description("Regolith Reservoir")]
 public partial class Day14 : IPuzzle
 {
-    public object Part1(string input) => Solve(input, (500, 0), false);
+    public PuzzleResult Part1(string input) => Solve(input, (500, 0), false);
 
-    public object Part2(string input) => Solve(input, (500, 0), true);
+    public PuzzleResult Part2(string input) => Solve(input, (500, 0), true);
 
-    private static object Solve(string input, Point start, bool useFloor)
+    private static int Solve(string input, Point start, bool useFloor)
     {
         var set = input.ToLines()
             .SelectMany(ParseLine)

@@ -3,10 +3,10 @@
 [Description("Rucksack Reorganization")]
 public class Day03 : IPuzzle
 {
-    public object Part1(string input) =>
+    public PuzzleResult Part1(string input) =>
         Execute(input, s => s.ToLines(SplitIntoCompartments));
 
-    public object Part2(string input) =>
+    public PuzzleResult Part2(string input) =>
         Execute(input, _ => input.ToLines().Window(3));
 
     private static int Execute(string input, Func<string, IEnumerable<IEnumerable<IEnumerable<char>>>> func) =>

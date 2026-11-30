@@ -3,13 +3,13 @@
 [Description("Internet Protocol Version 7")]
 public class Day07 : IPuzzle
 {
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         return input.ToLines()
             .Count(SupportsTls);
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         return input.ToLines()
             .Count(SupportsSsl);

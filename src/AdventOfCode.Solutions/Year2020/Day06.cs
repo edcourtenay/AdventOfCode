@@ -3,7 +3,7 @@
 [Description("Custom Customs")]
 public class Day06 : IPuzzle
 {
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         return input.ToLines()
             .ToSequences(string.IsNullOrEmpty)
@@ -11,7 +11,7 @@ public class Day06 : IPuzzle
             .Sum(set => set.Count);
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         return input.ToLines()
             .ToSequences(string.IsNullOrEmpty)

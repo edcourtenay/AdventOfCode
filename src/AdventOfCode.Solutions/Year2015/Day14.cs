@@ -9,7 +9,7 @@ public partial class Day14 : IPuzzle
 {
     private readonly Regex _parseRegex = ParseRegex();
     
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         Reindeer[] reindeer = Data(input).ToArray();
 
@@ -22,7 +22,7 @@ public partial class Day14 : IPuzzle
         return winner.DistanceTravelled;
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         Reindeer[] reindeer = Data(input).ToArray();
 

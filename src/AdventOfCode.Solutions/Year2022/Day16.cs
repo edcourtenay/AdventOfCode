@@ -5,13 +5,13 @@ namespace AdventOfCode.Solutions.Year2022;
 [Description("Proboscidea Volcanium")]
 public partial class Day16 : IPuzzle
 {
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         return Solve(input, (flows, paths, bitMasks) =>
             Visit("AA", 30, 0, 0, flows, paths, bitMasks).Values.Max());
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         return Solve(input, (flows, paths, bitMasks) =>
         {

@@ -5,7 +5,7 @@ namespace AdventOfCode.Solutions.Year2021;
 [Description("Hydrothermal Venture")]
 public partial class Day05 : IPuzzle
 {
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         return ParseData(input.ToLines())
             .Where(d => d.P1.X == d.P2.X || d.P1.Y == d.P2.Y)
@@ -14,7 +14,7 @@ public partial class Day05 : IPuzzle
             .Count(g => g.Count() > 1);
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         return ParseData(input.ToLines())
             .SelectMany(ToPoints)

@@ -3,12 +3,12 @@ namespace AdventOfCode.Solutions.Year2024;
 [Description("Hoof It")]
 public class Day10 : IPuzzle
 {
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         return Solve(input, x => x.Distinct().Count());
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         return Solve(input, x => x.Length);
     }

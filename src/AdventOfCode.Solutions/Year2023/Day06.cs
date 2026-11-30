@@ -3,14 +3,14 @@ namespace AdventOfCode.Solutions.Year2023;
 [Description("Wait For It")]
 public class Day06 : IPuzzle
 {
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         return Parse(input)
             .Select(ProcessRace)
             .Aggregate((a, b) => a * b);
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         return Parse(input, true)
             .Select(ProcessRace)

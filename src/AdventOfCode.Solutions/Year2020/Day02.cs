@@ -5,17 +5,17 @@ namespace AdventOfCode.Solutions.Year2020;
 [Description("Password Philosophy")]
 public partial class Day02 : IPuzzle
 {
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         return Solve(input, IsValidForPart1);
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         return Solve(input, IsValidForPart2);
     }
 
-    private static object Solve(string input, Func<Item, bool> validation)
+    private static int Solve(string input, Func<Item, bool> validation)
     {
         return input.ToLines(Item.Parse).Count(validation);
     }

@@ -7,9 +7,9 @@ namespace AdventOfCode.Solutions.Year2015;
 [SuppressMessage("ReSharper", "UnusedType.Global")]
 public class Day12 : IPuzzle
 {
-    public object Part1(string input) => CountValues(JsonDocument.Parse(input), false);
+    public PuzzleResult Part1(string input) => CountValues(JsonDocument.Parse(input), false);
 
-    public object Part2(string input) => CountValues(JsonDocument.Parse(input), true);
+    public PuzzleResult Part2(string input) => CountValues(JsonDocument.Parse(input), true);
 
     private static int CountValues(JsonDocument document, bool skipRed)
     {

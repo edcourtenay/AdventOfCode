@@ -5,14 +5,14 @@ namespace AdventOfCode.Solutions.Year2021;
 [Description("Syntax Scoring")]
 public class Day10 : IPuzzle
 {
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         return input.ToLines(Validate)
             .Where(tuple => tuple.isCorrupted)
             .Sum(tuple => ScoreBracket(tuple.corrupt));
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         var scores = input.ToLines(Validate)
             .Where(tuple => !tuple.isCorrupted)

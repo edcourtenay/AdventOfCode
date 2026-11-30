@@ -3,12 +3,12 @@
 [Description("Corporate Policy")]
 public class Day11 : IPuzzle
 {
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         return SearchForNextPassword(input.ToCharArray());
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         return SearchForNextPassword(Part1(input).ToString()!.ToCharArray());
     }

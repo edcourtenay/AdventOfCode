@@ -46,12 +46,12 @@ public class Day06Tests : IClassFixture<Day06>
     [Fact]
     public void Part1Tests()
     {
-        _sut.Part1(Part1TestData).Should().Be(42);
+        _sut.Part1(Part1TestData).As<int>().Should().Be(42);
     }
     
     [Fact]
     public void Part2Tests()
     {
-        _sut.Part2(Part2TestData).Should().Be(4);
+        _sut.Part2(Part2TestData).As<int>().Should().Be(4);
     }
 }

@@ -1,7 +1,7 @@
 # Application.cs Refactor Plan
 
 Target: `src/AdventOfCode/Application.cs` (114 lines, 10 members, ~7 responsibilities)
-Status: **Phases 1–2 implemented**; Phase 3 planned
+Status: **All phases implemented** (Phase 3.2 evaluated and deliberately skipped — see notes)
 
 ## 1. Current state
 
@@ -200,7 +200,7 @@ public sealed class Application(
 | **Collection expression arguments** `[with(capacity: ...)]` | If a timed-results list is kept; not needed once timing is a running sum |
 | **Collection expressions** `[]` | `Dictionary` fallbacks in `ExpectedResults` |
 | **Closed hierarchies** (alternative to union) | Only if outcomes later gain shared behaviour; union is the better fit now |
-| **Optional: `union PuzzleResult(int, long, uint, ulong, string, BigInteger)`** | Replace `object` on `IPuzzle.Part1/Part2`; implicit conversions keep existing `return` statements compiling. ~400 files need the signature change (mechanical codemod); gives exhaustive handling in `PuzzleRunner`/tests |
+| **Union `PuzzleResult(int, long, ulong, string)`** | Implemented: `IPuzzle.Part1/Part2` return the union; 123 puzzle files codemodded; exhaustive switch in `PuzzleRunner.Classify` |
 
 Already applied elsewhere during the .NET 11 upgrade (reference): labeled `continue`
 (`Year2023/Day05.cs`), collection expression arguments with a comparer (`Year2022/Day15.cs`).
@@ -256,11 +256,30 @@ Implementation notes (deviations and extras):
 - `Application` shrank to ~39 lines: enumerate → download input → load expected → run both parts
   → report.
 
-### Phase 3 — optional, cross-cutting
+### Phase 3 — cross-cutting — ✅ implemented (3.2 evaluated, not adopted)
 
 1. Introduce `PuzzleResult` union for `IPuzzle`; codemod puzzle signatures; simplify tests
    (the `As<int>()` casts remain valid).
 2. Reconsider `DayResult` (`Part1`/`Part2` could become a `PartResult?` pair) if Phase 3.1 lands.
+
+Implementation notes:
+
+- Union cases are **`int, long, ulong, string`** — determined from the actual puzzle returns rather
+  than the sketch's speculative `uint`/`BigInteger` (no puzzle returns either).
+- Codemod: 123 files / 246 signatures `public object Part1|Part2` → `public PuzzleResult`.
+- The compiler surfaced **12 helpers that were lazily typed `object`** (plus one `int?` return);
+  each was given its real return type (`int`/`long`) — exactly the class of latent sloppiness the
+  union is meant to catch. `Day25.PartOne` became `long`; `Day04.Part1` no longer returns `int?`.
+- `PuzzleRunner.Classify` is now an exhaustive switch over the union cases, so adding a new case
+  type forces a conscious display decision.
+- Tests: the 182 `.As<T>()` call sites are unchanged — a one-line test extension
+  `PuzzleResultExtensions.As<T>(PuzzleResult)` unwraps the union case (same cast semantics as
+  AwesomeAssertions' `As<T>` for `object`). Six call sites that used a raw cast or a direct
+  `Should().Be(...)` were updated (`Day15Tests`, `Day06Tests`, `Day07Tests`).
+- **3.2 not adopted:** expected results are stored in `results.json` as strings in AoC's answer
+  format and the comparison is intentionally textual (that is what AoC validates). A typed
+  `PartResult` would require inferring types from string contents and would change comparison
+  semantics (e.g. leading zeros), for no practical gain.
 
 ## 6. Testing strategy
 
@@ -293,3 +312,4 @@ Implementation notes (deviations and extras):
 - [x] Result containing `[`/`]` renders literally (unit-tested).
 - [x] `Application` has a single responsibility; no static `AnsiConsole` calls in it.
 - [x] New unit tests cover runner outcomes and reporter escaping.
+- [x] `IPuzzle` returns the `PuzzleResult` union; every puzzle return is compile-time checked.

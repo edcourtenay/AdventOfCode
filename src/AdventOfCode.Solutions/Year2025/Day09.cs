@@ -10,14 +10,14 @@ public class Day09 : IPuzzle
     private record struct VerticalEdge(long X, long Y1, long Y2);
     private record struct Rectangle(int VertexIndex1, int VertexIndex2, long Area);
 
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         var vertices = ParseVertices(input);
         var rectangleAreas = CalculateRectangleAreas(vertices);
         return rectangleAreas.Dequeue().Area;
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         var vertices = ParseVertices(input);
         var rectangleAreas = CalculateRectangleAreas(vertices);

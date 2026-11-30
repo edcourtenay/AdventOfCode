@@ -3,12 +3,12 @@
 [Description("Grove Positioning System")]
 public class Day20 : IPuzzle
 {
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         return Solve(input, 1, (x, i) => (long.Parse(x), i));
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         return Solve(input, 10, (x, i) => (long.Parse(x) * 811589153, i));
     }

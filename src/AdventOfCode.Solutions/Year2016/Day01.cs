@@ -8,14 +8,14 @@ public partial class Day01 : IPuzzle
     [GeneratedRegex(@"(?<turn>L|R)(?<distance>\d+)")]
     private partial Regex InstructionRegex();
     
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         Point position = Walk(input).Last();
 
         return Math.Abs(position.X) + Math.Abs(position.Y);
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         Point position = Find();
 

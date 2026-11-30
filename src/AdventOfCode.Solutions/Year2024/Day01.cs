@@ -3,7 +3,7 @@ namespace AdventOfCode.Solutions.Year2024;
 [Description("Historian Hysteria")]
 public class Day01 : IPuzzle
 {
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         var data = ParseInput(input).ToArray();
 
@@ -15,7 +15,7 @@ public class Day01 : IPuzzle
         return ordered.Sum(tuple => Math.Abs(tuple.a - tuple.b));
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         var data = ParseInput(input).ToArray();
 

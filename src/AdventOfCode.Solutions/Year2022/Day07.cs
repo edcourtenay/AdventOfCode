@@ -3,7 +3,7 @@
 [Description("No Space Left On Device")]
 public class Day07 : IPuzzle
 {
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         Directory root = Parse(input.ToLines());
         return root.Directories.Flatten(directory => directory.Directories).Concat([root])
@@ -12,7 +12,7 @@ public class Day07 : IPuzzle
             .Sum();
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         const int totalDiskSize = 70000000;
 

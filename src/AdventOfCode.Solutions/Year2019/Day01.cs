@@ -3,14 +3,14 @@
 [Description("The Tyranny of the Rocket Equation")]
 public class Day01 : IPuzzle
 {
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         return input.ToLines(int.Parse)
             .SelectMany(i => FuelWeights(i, false))
             .Sum();
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         return input.ToLines(int.Parse)
             .SelectMany(i => FuelWeights(i, true))

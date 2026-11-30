@@ -5,7 +5,7 @@ namespace AdventOfCode.Solutions.Year2025;
 [Description("Factory")]
 public sealed class Day10 : IPuzzle
 {
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         var machines = input.ToLines(Machine.Parse);
         int totalSum = 0;
@@ -41,7 +41,7 @@ public sealed class Day10 : IPuzzle
         return totalSum;
     }
     
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         var machines = input.ToLines(Machine.Parse);
         int totalSum = 0;

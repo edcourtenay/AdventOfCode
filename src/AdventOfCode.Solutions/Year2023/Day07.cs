@@ -5,17 +5,17 @@ namespace AdventOfCode.Solutions.Year2023;
 [Description("Camel Cards")]
 public class Day07 : IPuzzle
 {
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         return Solve(input, false);
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         return Solve(input, true);
     }
 
-    private static object Solve(string input, bool joker)
+    private static int Solve(string input, bool joker)
     {
         var comparer = new HandComparer(joker);
 

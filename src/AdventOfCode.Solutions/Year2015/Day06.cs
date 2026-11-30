@@ -7,12 +7,12 @@ public partial class Day06 : IPuzzle
 {
     private static readonly Regex Regex = MyRegex();
 
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         return Execute(input, false);
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         return Execute(input, true);
     }

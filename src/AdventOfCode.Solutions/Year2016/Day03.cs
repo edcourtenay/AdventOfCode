@@ -3,7 +3,7 @@ namespace AdventOfCode.Solutions.Year2016;
 [Description("Squares With Three Sides")]
 public class Day03 : IPuzzle
 {
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         return input
             .ToLines()
@@ -12,7 +12,7 @@ public class Day03 : IPuzzle
             .Count(sides => IsValidTriangle(sides[0], sides[1], sides[2]));
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         var t = input
             .ToLines()

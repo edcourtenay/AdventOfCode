@@ -6,12 +6,12 @@ namespace AdventOfCode.Solutions.Year2015;
 [Description("Not Quite Lisp")]
 public class Day01 : IPuzzle
 {
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         return input.Select(ParseChar).Sum();
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         using var enumerator = input.Select(ParseChar).GetEnumerator();
         int index = 0;

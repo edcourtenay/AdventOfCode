@@ -3,17 +3,17 @@
 [Description("Report Repair")]
 public class Day01 : IPuzzle
 {
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         return Solve(input, 2);
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         return Solve(input, 3);
     }
 
-    private static object Solve(string input, int width)
+    private static int Solve(string input, int width)
     {
         var lines = input.ToLines(int.Parse).ToArray();
 

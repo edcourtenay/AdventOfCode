@@ -3,7 +3,7 @@
 [Description("Seven Segment Search")]
 public class Day08 : IPuzzle
 {
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         var lengths = new[] { 2, 4, 3, 7 };
 
@@ -12,7 +12,7 @@ public class Day08 : IPuzzle
             .Count(s => lengths.Contains(s.Length));
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         return input.ToLines()
             .Select(DecodeLine)

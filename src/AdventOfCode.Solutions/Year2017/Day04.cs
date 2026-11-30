@@ -6,14 +6,14 @@ public class Day04 : IPuzzle
     private static readonly Func<string, string> SortWord = word =>
         new string(word.ToCharArray().OrderBy(c => c).ToArray());
 
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         return input
             .ToLines()
             .Count(s => ValidateLine(s, word => word));
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         return input
             .ToLines()

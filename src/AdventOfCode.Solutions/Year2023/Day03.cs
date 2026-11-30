@@ -8,12 +8,12 @@ public partial class Day03 : IPuzzle
     [GeneratedRegex(@"(?'digit')\d+|(?'symbol'[^\.\n\r])", RegexOptions.Compiled)]
     private static partial Regex Regex();
 
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         return Solve(input, FindPartNumbers);
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         return Solve(input, FindGearRatios);
     }

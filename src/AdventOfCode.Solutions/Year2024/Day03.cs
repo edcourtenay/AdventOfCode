@@ -5,7 +5,7 @@ namespace AdventOfCode.Solutions.Year2024;
 [Description("Mull It Over")]
 public partial class Day03 : IPuzzle
 {
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         var matches = Part1Regex().Matches(input);
 
@@ -18,7 +18,7 @@ public partial class Day03 : IPuzzle
         return sum;
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         var span = input.AsSpan();
         var matches = Part2Regex().EnumerateMatches(span);

@@ -5,7 +5,7 @@ namespace AdventOfCode.Solutions.Year2018;
 [Description("No Matter How You Slice It")]
 public partial class Day03 : IPuzzle
 {
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         var claims = input.ToLines(Claim.Parse);
 
@@ -14,7 +14,7 @@ public partial class Day03 : IPuzzle
         return dict.Values.Count(l => l.Count > 1);
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         var claims = input.ToLines(Claim.Parse).ToArray();
 

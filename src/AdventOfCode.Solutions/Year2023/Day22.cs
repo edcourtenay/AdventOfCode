@@ -5,13 +5,13 @@ namespace AdventOfCode.Solutions.Year2023;
 [Description("Sand Slabs")]
 public class Day22 : IPuzzle
 {
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         return CalculateFallingBlocks(input)
             .Count(x => x == 0);
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         return CalculateFallingBlocks(input)
             .Sum();

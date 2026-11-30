@@ -3,7 +3,7 @@ namespace AdventOfCode.Solutions.Year2023;
 [Description("Haunted Wasteland")]
 public class Day08 : IPuzzle
 {
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         var map = Map.Parse(input);
         return map.TraverseFrom("AAA")
@@ -13,7 +13,7 @@ public class Day08 : IPuzzle
             .First();
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         var map = Map.Parse(input);
 

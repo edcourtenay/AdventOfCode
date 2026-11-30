@@ -5,9 +5,9 @@ namespace AdventOfCode.Solutions.Year2022;
 [Description("Supply Stacks")]
 public partial class Day05 : IPuzzle
 {
-    public object Part1(string input) => ParseInput(input, Part1Strategy);
+    public PuzzleResult Part1(string input) => ParseInput(input, Part1Strategy);
 
-    public object Part2(string input) => ParseInput(input, Part2Strategy);
+    public PuzzleResult Part2(string input) => ParseInput(input, Part2Strategy);
 
     public static string ParseInput(string input, Action<Stack<char>[], int, int, int> movementStrategy)
     {

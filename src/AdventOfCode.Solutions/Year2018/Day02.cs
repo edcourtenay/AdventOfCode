@@ -3,7 +3,7 @@
 [Description("Inventory Management System")]
 public class Day02 : IPuzzle
 {
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         var results = input.ToLines(s => new { Two = ContainsRepeatedChars(s, 2), Three = ContainsRepeatedChars(s, 3) }).ToArray();
 
@@ -13,7 +13,7 @@ public class Day02 : IPuzzle
         return count2 * count3;
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         List<string> boxIds = input.ToLines().ToList();
         for (int i = 0; i < boxIds.Count; i++) {

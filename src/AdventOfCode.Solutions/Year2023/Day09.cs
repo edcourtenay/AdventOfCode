@@ -5,12 +5,12 @@ namespace AdventOfCode.Solutions.Year2023;
 [Description("Mirage Maintenance")]
 public class Day09 : IPuzzle
 {
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         return Solve(input, tuple => tuple.right);
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         return Solve(input, tuple => tuple.left);
     }

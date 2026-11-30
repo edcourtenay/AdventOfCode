@@ -5,7 +5,7 @@ namespace AdventOfCode.Solutions.Year2019;
 [Description("Crossed Wires")]
 public partial class Day03 : IPuzzle
 {
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         var lists = input.ToLines()
             .Select(ParseLine)
@@ -15,7 +15,7 @@ public partial class Day03 : IPuzzle
             .Min(tuple => Math.Abs(tuple.X) + Math.Abs(tuple.Y));
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         var lists = input.ToLines()
             .Select(ParseLine)

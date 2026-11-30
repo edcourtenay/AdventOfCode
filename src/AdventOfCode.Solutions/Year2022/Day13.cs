@@ -5,7 +5,7 @@ namespace AdventOfCode.Solutions.Year2022;
 [Description("Distress Signal")]
 public class Day13 : IPuzzle
 {
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         return ToPackets(input)
             .Window(2)
@@ -14,7 +14,7 @@ public class Day13 : IPuzzle
             .Sum();
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         JsonNode divider1 = JsonNode.Parse("[[2]]")!;
         JsonNode divider2 = JsonNode.Parse("[[6]]")!;

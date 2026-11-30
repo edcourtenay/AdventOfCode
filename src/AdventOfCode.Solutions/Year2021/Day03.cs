@@ -3,7 +3,7 @@
 [Description("Binary Diagnostic")]
 public class Day03 : IPuzzle
 {
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         var lines = input
             .ToLines(d => d.ToArray())
@@ -25,7 +25,7 @@ public class Day03 : IPuzzle
         int LeastCommon((int zeroes, int ones) tuple) => tuple.ones < tuple.zeroes ? 1 : 0;
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         var bucket1 = input.ToLines().ToArray();
         var bucket2 = input.ToLines().ToArray();

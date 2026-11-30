@@ -8,7 +8,7 @@ public partial class Day15 : IPuzzle
     [GeneratedRegex("([a-z]+)([=-])([0-9]?)", RegexOptions.Compiled)]
     private static partial Regex LabelRegex();
 
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         ReadOnlySpan<char> source = input.AsSpan();
 
@@ -20,7 +20,7 @@ public partial class Day15 : IPuzzle
         return sum;
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         ReadOnlySpan<char> source = input.AsSpan();
 

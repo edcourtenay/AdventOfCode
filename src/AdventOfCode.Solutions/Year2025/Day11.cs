@@ -3,13 +3,13 @@ namespace AdventOfCode.Solutions.Year2025;
 [Description("Reactor")]
 public class Day11 : IPuzzle
 {
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         var graph = ParseInput(input);
         return CountPaths(graph, "you", "out");
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         var graph = ParseInput(input);
         return CountPaths(graph, "svr", "out", ["fft", "dac"]);

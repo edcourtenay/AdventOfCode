@@ -6,12 +6,12 @@ namespace AdventOfCode.Solutions.Year2015;
 [Description("I Was Told There Would Be No Math")]
 public class Day02 : IPuzzle
 {
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         return Data(input).Select(CalculatePaper).Sum();
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         return Data(input).Select(CalculateRibbon).Sum();
     }

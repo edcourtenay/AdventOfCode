@@ -7,7 +7,7 @@ public partial class Day15 : IPuzzle
 {
     private static readonly RangeComparer RangeComparer = new();
 
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         return SolvePart1(input, 2_000_000);
     }
@@ -30,7 +30,7 @@ public partial class Day15 : IPuzzle
         return merged;
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         return SolvePart2(input, (4_000_000, 4_000_000));
     }

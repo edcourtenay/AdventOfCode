@@ -6,14 +6,14 @@ namespace AdventOfCode.Solutions.Year2023;
 [Description("A Long Walk")]
 public class Day23 : IPuzzle
 {
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         var edges = ParseInput(input);
 
         return CalculateLongestPath(edges);
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         var edges = ParseInput(input, true);
 

@@ -3,12 +3,12 @@
 [Description("Infinite Elves and Infinite Houses")]
 public class Day20 : IPuzzle
 {
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         return PresentsByHouse(1000000, 10, 29000000);
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         return PresentsByHouse(50, 11, 29000000);
     }

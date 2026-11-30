@@ -3,7 +3,7 @@ namespace AdventOfCode.Solutions.Year2025;
 [Description("Playground")]
 public class Day08 : IPuzzle
 {
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         var junctionBoxes = ParseInput(input);
         var unionFind = new UnionFind(junctionBoxes.Count);
@@ -26,7 +26,7 @@ public class Day08 : IPuzzle
             .Aggregate(1, (acc, x) => acc * x);
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         var junctionBoxes = ParseInput(input);
         var unionFind = new UnionFind(junctionBoxes.Count);

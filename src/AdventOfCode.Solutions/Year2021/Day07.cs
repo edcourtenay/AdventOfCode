@@ -3,13 +3,13 @@
 [Description("The Treachery of Whales")]
 public class Day07 : IPuzzle
 {
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         (int result1, _) = Execute(input);
         return result1;
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         (_, int result2) = Execute(input);
         return result2;

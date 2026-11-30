@@ -14,13 +14,13 @@ public partial class Day07 : IPuzzle
     private readonly Regex _notRegex = NotRegex();
     private readonly Regex _binaryRegex = BinaryRegex();
 
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         var dictionary = Data(input);
         return EvaluateKey(dictionary, "a");
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         var dictionary = Data(input);
         dictionary["b"] = EvaluateKey(dictionary, "a").ToString();

@@ -8,7 +8,7 @@ public class Day05 : IPuzzle
 {
     private readonly MD5 _md5 = MD5.Create();
 
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         int i = 0;
         long result = 0;
@@ -28,7 +28,7 @@ public class Day05 : IPuzzle
         return result.ToString("x8");
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         int i = 0;
         ulong result = 0;

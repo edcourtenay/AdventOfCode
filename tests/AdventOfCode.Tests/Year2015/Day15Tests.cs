@@ -19,7 +19,7 @@ public class Day15Tests : IClassFixture<Day15>
     [Fact]
     public void Part1Test()
     {
-        long result = (long)_sut.Part1(part1Data);
+        long result = _sut.Part1(part1Data).As<long>();
 
         result.Should().Be(62842880L);
     }
@@ -27,7 +27,7 @@ public class Day15Tests : IClassFixture<Day15>
     [Fact]
     public void Part2Test()
     {
-        long result = (long)_sut.Part2(part1Data);
+        long result = _sut.Part2(part1Data).As<long>();
 
         result.Should().Be(57600000L);
     }

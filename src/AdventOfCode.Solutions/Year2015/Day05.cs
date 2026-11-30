@@ -8,12 +8,12 @@ public class Day05 : IPuzzle
 {
     private const string Vowels = "aeiou";
 
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         return Data(input).Count(s => NiceTest(s));
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         return string.Empty;
     }

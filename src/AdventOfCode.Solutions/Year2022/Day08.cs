@@ -5,7 +5,7 @@ public class Day08 : IPuzzle
 {
     private static readonly (int x, int y)[] Directions = [(1, 0), (-1, 0), (0, 1), (0, -1)];
 
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         var grid = ToGrid(input);
 
@@ -13,7 +13,7 @@ public class Day08 : IPuzzle
             .Count(tuple => IsVisible(grid, tuple.X, tuple.Y));
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         var grid = ToGrid(input);
 

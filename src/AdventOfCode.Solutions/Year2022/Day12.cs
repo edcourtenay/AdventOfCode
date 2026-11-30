@@ -3,12 +3,12 @@
 [Description("Hill Climbing Algorithm")]
 public class Day12 : IPuzzle
 {
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         return Solve(input, 'S', 'E', (from, to) => from >= to - 1);
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         return Solve(input, 'E', 'a', (from, to) => from <= to + 1);
     }

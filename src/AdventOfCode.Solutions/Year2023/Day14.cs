@@ -3,7 +3,7 @@ namespace AdventOfCode.Solutions.Year2023;
 [Description("Parabolic Reflector Dish")]
 public class Day14 : IPuzzle
 {
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         GridData grid = ParseInput(input);
 
@@ -11,7 +11,7 @@ public class Day14 : IPuzzle
         return CalculateNorthLoad(grid);
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         GridData grid = ParseInput(input);
 

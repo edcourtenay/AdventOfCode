@@ -5,7 +5,7 @@ namespace AdventOfCode.Solutions.Year2020;
 [Description("Passport Processing")]
 public partial class Day04 : IPuzzle
 {
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         IEnumerable<string> passports = input.ToLines()
             .ToSequences(string.IsNullOrEmpty)
@@ -14,7 +14,7 @@ public partial class Day04 : IPuzzle
         return passports.Count(IsValid);
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         IEnumerable<string> passports = input.ToLines()
             .ToSequences(string.IsNullOrEmpty)

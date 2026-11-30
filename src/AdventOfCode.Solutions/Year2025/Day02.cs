@@ -7,10 +7,10 @@ namespace AdventOfCode.Solutions.Year2025;
 [Description("Gift Shop")]
 public partial class Day02 : IPuzzle
 {
-    public object Part1(string input) =>
+    public PuzzleResult Part1(string input) =>
         Parse(input).SelectMany(SumInvalidIDsInRangeNoDuplicates).Sum();
 
-    public object Part2(string input) =>
+    public PuzzleResult Part2(string input) =>
         Parse(input).SelectMany(SumInvalidIDsInRange).Sum();
 
     static IEnumerable<long> SumInvalidIDsInRangeNoDuplicates(Range r)

@@ -3,7 +3,7 @@ namespace AdventOfCode.Solutions.Year2025;
 [Description("Laboratories")]
 public class Day07 : IPuzzle
 {
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         int splits = 0;
         HashSet<int> beams = [];
@@ -32,7 +32,7 @@ public class Day07 : IPuzzle
         return splits;
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         Dictionary<int, long> dict = [];
         foreach ((int index, string line) in input.ToLines().Index())

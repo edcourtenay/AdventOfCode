@@ -3,12 +3,12 @@
 [Description("Giant Squid")]
 public class Day04 : IPuzzle
 {
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         return Solve(input, Enumerable.First);
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         return Solve(input, Enumerable.Last);
     }

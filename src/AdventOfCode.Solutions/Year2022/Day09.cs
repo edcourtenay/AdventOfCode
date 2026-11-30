@@ -8,11 +8,11 @@ public class Day09 : IPuzzle
     private static readonly (int x, int y) Left = new(-1, 0);
     private static readonly (int x, int y) Right = new(1, 0);
 
-    public object Part1(string input) => Solve(input, 1);
+    public PuzzleResult Part1(string input) => Solve(input, 1);
 
-    public object Part2(string input) => Solve(input, 9);
+    public PuzzleResult Part2(string input) => Solve(input, 9);
 
-    private static object Solve(string input, int segments)
+    private static int Solve(string input, int segments)
     {
         return Follow(Positions(input.ToLines()
             .SelectMany(Directions)), segments).ToHashSet().Count;

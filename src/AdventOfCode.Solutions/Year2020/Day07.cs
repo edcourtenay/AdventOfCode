@@ -8,7 +8,7 @@ public partial class Day07 : IPuzzle
     [GeneratedRegex(@"^(?<bag>\w+\s\w+) bags contain(?<item> (?<quantity>\d+) (?<contains>\w+\s\w+) bags?,?)*", RegexOptions.Multiline)]
     private static partial Regex BagRegex();
 
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         var lines = ParseInput(input);
 
@@ -18,7 +18,7 @@ public partial class Day07 : IPuzzle
         return string.Empty;
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         return string.Empty;
     }

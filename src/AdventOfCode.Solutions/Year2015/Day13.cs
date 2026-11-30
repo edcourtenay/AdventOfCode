@@ -9,14 +9,14 @@ public partial class Day13 : IPuzzle
 {
     private readonly Regex _regex = LineRegex();
 
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         var table = Table(input);
 
         return CalculateHappiness(table);
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         var table = Table(input);
 

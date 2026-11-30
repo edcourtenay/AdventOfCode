@@ -5,10 +5,10 @@ namespace AdventOfCode.Solutions.Year2022;
 [Description("Camp Cleanup")]
 public class Day04 : IPuzzle
 {
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
         => Solve(input, r => IntersectAll(r).Count() == r.Min(range => range.Length));
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
         => Solve(input, r => IntersectAll(r).Any());
 
     private static int Solve(string input, Func<Range[], bool> countFunc)

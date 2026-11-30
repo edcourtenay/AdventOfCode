@@ -6,14 +6,14 @@ public sealed class Day20 : IPuzzle
     private static readonly Signal ButtonTrigger = new("", "button", false);
     private static readonly string[] LineSeparator = ["->", ","];
 
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         var modules = ParseInput(input);
         (long low, long high) = CountPulses(modules, 1000);
         return low * high;
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         var modules = ParseInput(input);
         return CalculateButtonPresses(modules, "rx");

@@ -11,7 +11,7 @@ public sealed partial class Day18 : IPuzzle
     [GeneratedRegex(@"(?'direction'[UDLR])\s(?'count'\d+)\s\(#(?'colour'[0-9a-f]{6})\)", RegexOptions.Compiled)]
     private static partial Regex LineRegex();
 
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         return Solve(input, match =>
         {
@@ -21,7 +21,7 @@ public sealed partial class Day18 : IPuzzle
         });
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         return Solve(input, match =>
         {

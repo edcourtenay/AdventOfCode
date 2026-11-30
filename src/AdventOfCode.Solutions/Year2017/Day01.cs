@@ -3,17 +3,17 @@
 [Description("Inverse Captcha")]
 public class Day01 : IPuzzle
 {
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         return Solve(input, 1);
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         return Solve(input, input.Length / 2);
     }
 
-    private static object Solve(string input, int offset)
+    private static int Solve(string input, int offset)
     {
         var sum = 0;
         var chars = input.ToCharArray();

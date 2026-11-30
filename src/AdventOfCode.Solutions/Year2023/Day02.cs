@@ -3,7 +3,7 @@ namespace AdventOfCode.Solutions.Year2023;
 [Description("Cube Conundrum")]
 public class Day02 : IPuzzle
 {
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         return input.ToLines()
             .Select(ParseGame)
@@ -11,7 +11,7 @@ public class Day02 : IPuzzle
             .Sum(game => game.Id);
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         return input.ToLines()
             .Select(ParseGame)

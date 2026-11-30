@@ -3,14 +3,14 @@ namespace AdventOfCode.Solutions.Year2023;
 [Description("Clumsy Crucible")]
 public class Day17 : IPuzzle
 {
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         var grid = ToGrid(input);
 
         return Solve(grid, GetDirections, (target, path) => path.Point == target);
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         var grid = ToGrid(input);
 

@@ -10,13 +10,14 @@ public class Day04 : IPuzzle
 {
     private static readonly MD5 MD5 = MD5.Create();
 
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
-        _findSeed = FindSeed(input, Part1Test);
-        return _findSeed;
+        var seed = FindSeed(input, Part1Test);
+        _findSeed = seed;
+        return seed;
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         return FindSeed(_findSeed?.ToString() ?? input, Part2Test);
     }

@@ -6,14 +6,14 @@ namespace AdventOfCode.Solutions.Year2022;
 [Description("Monkey in the Middle")]
 public partial class Day11 : IPuzzle
 {
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         var monkeys = ParseMonkeys(input);
 
         return Solve(monkeys, 20, l => l / 3);
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         var monkeys = ParseMonkeys(input);
 

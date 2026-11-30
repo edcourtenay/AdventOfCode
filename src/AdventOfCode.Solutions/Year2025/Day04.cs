@@ -3,7 +3,7 @@
 [Description("Printing Department")]
 public class Day04 : IPuzzle
 {
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         var count = 0;
         GetRemovablePoints(ParseGrid(input), (_, _) => count++);
@@ -11,7 +11,7 @@ public class Day04 : IPuzzle
         return count;
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         var grid = ParseGrid(input);
 

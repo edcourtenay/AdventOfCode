@@ -5,12 +5,12 @@ namespace AdventOfCode.Solutions.Year2023;
 [Description("Step Counter")]
 public class Day21 : IPuzzle
 {
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         return Solve(input, 64);
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         const int target = 26501365;
         var garden = Parse(input);

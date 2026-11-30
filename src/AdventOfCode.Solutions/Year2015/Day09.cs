@@ -10,12 +10,12 @@ public partial class Day09 : IPuzzle
     [GeneratedRegex(@"^(?<start>\w+)\sto\s(?<finish>\w+)\s=\s(?<distance>\d+)$", RegexOptions.Compiled)]
     private static partial Regex MyRegex();
 
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         return Routes(input).Min();
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         return Routes(input).Max();
     }

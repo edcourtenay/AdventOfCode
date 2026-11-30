@@ -26,6 +26,6 @@ public class Day07Tests : IClassFixture<Day07>
     [Fact]
     public void Part1Example()
     {
-        _sut.Part1(TestData).Should().Be("");
+        _sut.Part1(TestData).As<string>().Should().Be("");
     }
 }

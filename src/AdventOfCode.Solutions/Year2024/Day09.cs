@@ -5,12 +5,12 @@ public class Day09 : IPuzzle
 {
     private const int EmptyFileId = -1;
 
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         return Checksum(OptimizeFileSystem(Parse(input), true));
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         return Checksum(OptimizeFileSystem(Parse(input), false));
     }

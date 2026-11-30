@@ -7,12 +7,12 @@ namespace AdventOfCode.Solutions.Year2015;
 [Description("Matchsticks")]
 public class Day08 : IPuzzle
 {
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         return Data(input).Select(s => s.Length - Unencode(s).Count()).Sum();
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         return Data(input).Select(s => Encode(s).Count() - s.Length).Sum();
     }

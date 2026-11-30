@@ -21,12 +21,12 @@ public partial class Day16 : IPuzzle
         ["perfumes"] = 1
     };
 
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         return Parse(input).FindIndex(p => p.Keys.All(key => p[key] == Target[key])) + 1;
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         return Parse(input).FindIndex(p => p.Keys.All(key => key switch
         {

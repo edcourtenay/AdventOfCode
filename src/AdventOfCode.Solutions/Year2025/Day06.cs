@@ -3,7 +3,7 @@ namespace AdventOfCode.Solutions.Year2025;
 [Description("Trash Compactor")]
 public class Day06 : IPuzzle
 {
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         var lines = input.ToLines().ToArray();
 
@@ -28,7 +28,7 @@ public class Day06 : IPuzzle
         return sum;
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         long result = 0;
         Stack<long> stack = new();

@@ -3,17 +3,17 @@
 [Description("Lanternfish")]
 public class Day06 : IPuzzle
 {
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         return Execute(input, 80);
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         return Execute(input, 256);
     }
 
-    private object Execute(string input, int days)
+    private long Execute(string input, int days)
     {
         var fish = input.Split(',').Select(s => Convert.ToInt64(s));
         var result = SimulateBucket(ToBuckets(fish), days);

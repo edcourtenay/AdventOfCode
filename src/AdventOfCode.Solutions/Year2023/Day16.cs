@@ -14,12 +14,12 @@ public class Day16 : IPuzzle
         ('|', null, dir => dir.X != 0, NorthSouth)
     ];
 
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         return RunBeam(new Beam(new Point(0, 0), Direction.East), ParseInput(input));
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         GridData grid = ParseInput(input);
 

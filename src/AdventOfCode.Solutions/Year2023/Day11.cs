@@ -3,12 +3,12 @@ namespace AdventOfCode.Solutions.Year2023;
 [Description("Cosmic Expansion")]
 public class Day11 : IPuzzle
 {
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         return Solve(input, 2L);
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         return Solve(input, 1000000L);
     }

@@ -3,7 +3,7 @@
 [Description("Spiral Memory")]
 public class Day03 : IPuzzle
 {
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         var sideLength = LengthOfSideWith(int.Parse(input));
         var midpoints = MidpointsForSideLength(sideLength);
@@ -11,7 +11,7 @@ public class Day03 : IPuzzle
         return stepsToRingFromCenter + midpoints.Select(midpoint => Math.Abs(int.Parse(input) - midpoint)).Min();
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         var memory = new SpiralMemory();
         var position = memory.AccessPort;

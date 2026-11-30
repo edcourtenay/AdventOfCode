@@ -3,17 +3,17 @@
 [Description("Secure Container")]
 public class Day04 : IPuzzle
 {
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         return Solve(input, i => IsValid(i.ToString()));
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         return Solve(input, i => IsValid2(i.ToString()));
     }
 
-    private static object Solve(string input, Func<int, bool> predicate)
+    private static int Solve(string input, Func<int, bool> predicate)
     {
         var range = input.Split('-').Select(int.Parse).ToArray();
         return Enumerable.Range(range[0], range[1] - range[0] + 1)

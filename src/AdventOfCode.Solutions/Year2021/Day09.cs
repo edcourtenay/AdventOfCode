@@ -3,7 +3,7 @@
 [Description("Smoke Basin")]
 public class Day09 : IPuzzle
 {
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         int[,] grid = ParseGrid(input);
 
@@ -12,7 +12,7 @@ public class Day09 : IPuzzle
             .Sum();
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         int[,] grid = ParseGrid(input);
 

@@ -3,7 +3,7 @@ namespace AdventOfCode.Solutions.Year2025;
 [Description("Christmas Tree Farm")]
 public class Day12 : IPuzzle
 {
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         var data = input.ToLines().ToSequences(string.IsNullOrWhiteSpace).ToArray();
         var regionData = data[^1];
@@ -65,7 +65,7 @@ public class Day12 : IPuzzle
         return regions;
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         throw new NotImplementedException();
     }

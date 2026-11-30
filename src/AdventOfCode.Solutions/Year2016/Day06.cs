@@ -3,14 +3,14 @@
 [Description("Signals and Noise")]
 public class Day06 : IPuzzle
 {
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         return Solve(input, l => l.GroupBy(c => c).OrderByDescending(chars => chars.Count())
             .Select(g => g.Key)
             .First());
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         return Solve(input, l => l.GroupBy(c => c).OrderBy(chars => chars.Count())
             .Select(g => g.Key)

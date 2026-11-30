@@ -5,17 +5,17 @@ namespace AdventOfCode.Solutions.Year2015;
 [Description("Let It Snow")]
 public partial class Day25 : IPuzzle
 {
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         return PartOne(input);
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         return string.Empty;
     }
 
-    public object PartOne(string input) {
+    public long PartOne(string input) {
         var m = 20151125L;
         (int iRow, int iCol) = (1, 1);
         (int iRowDest, int iColDest) = Parse(input);

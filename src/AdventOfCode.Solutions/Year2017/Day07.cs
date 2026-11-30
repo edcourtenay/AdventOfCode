@@ -5,12 +5,12 @@ namespace AdventOfCode.Solutions.Year2017;
 [Description("Recursive Circus")]
 public partial class Day07 : IPuzzle
 {
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         return ParseInput(input).Name;
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         return ParseInput(input).FindImbalance();
     }

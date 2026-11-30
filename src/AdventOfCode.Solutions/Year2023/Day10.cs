@@ -24,7 +24,7 @@ public class Day10 : IPuzzle
         (West, East, (-1, 0))
     ];
 
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         (Point Start, int[][] Map) map = Parse(input);
 
@@ -36,7 +36,7 @@ public class Day10 : IPuzzle
         return loop.Count / 2;
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         (Point Start, int[][] Map) map = Parse(input);
 

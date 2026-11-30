@@ -5,7 +5,7 @@ namespace AdventOfCode.Solutions.Year2017;
 [Description("I Heard You Like Registers")]
 public partial class Day08 : IPuzzle
 {
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         var registers = new Dictionary<string, int>();
         Process(input, registers);
@@ -13,7 +13,7 @@ public partial class Day08 : IPuzzle
         return registers.Values.Max();
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         var registers = new Dictionary<string, int>();
         int maxValue = 0;

@@ -5,7 +5,7 @@ namespace AdventOfCode.Solutions.Year2025;
 [Description("Cafeteria")]
 public class Day05 : IPuzzle
 {
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         var (ranges, ingredients) = ParseInput(input);
 
@@ -14,7 +14,7 @@ public class Day05 : IPuzzle
         return fresh;
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         var (ranges, _) = ParseInput(input);
 

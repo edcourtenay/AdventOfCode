@@ -3,7 +3,7 @@ namespace AdventOfCode.Solutions.Year2024;
 [Description("Resonant Collinearity")]
 public class Day08 : IPuzzle
 {
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         return Execute(input, (d, p1, p2, gridSize, set) =>
         {
@@ -21,7 +21,7 @@ public class Day08 : IPuzzle
         });
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         return Execute(input, (d, p1, p2, gridSize, set) =>
         {

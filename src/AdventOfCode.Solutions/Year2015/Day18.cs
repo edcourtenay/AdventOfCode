@@ -3,11 +3,11 @@
 [Description("Like a GIF For Your Yard")]
 public class Day18 : IPuzzle
 {
-    public object Part1(string input) => CountLights(input, grid => grid.PartTick());
+    public PuzzleResult Part1(string input) => CountLights(input, grid => grid.PartTick());
 
-    public object Part2(string input) => CountLights(input, grid => grid.Part2Tick());
+    public PuzzleResult Part2(string input) => CountLights(input, grid => grid.Part2Tick());
 
-    private object CountLights(string input, Action<Grid> action)
+    private int CountLights(string input, Action<Grid> action)
     {
         var grid = Parse(input);
 

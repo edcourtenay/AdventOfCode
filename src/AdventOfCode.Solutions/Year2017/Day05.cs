@@ -5,12 +5,12 @@ public class Day05 : IPuzzle
 {
     private static readonly Func<int, int> OffsetFunc = o => o >= 3 ? -1 : 1;
 
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         return ExecuteSteps(input, _ => 1);
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         return ExecuteSteps(input, OffsetFunc);
     }

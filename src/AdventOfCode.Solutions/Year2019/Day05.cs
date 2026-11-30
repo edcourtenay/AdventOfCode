@@ -3,17 +3,17 @@ namespace AdventOfCode.Solutions.Year2019;
 [Description("Sunny with a Chance of Asteroids")]
 public class Day05 : IPuzzle
 {
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         return Process(input, 1);
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         return Process(input, 5);
     }
 
-    private static object Process(string input, int inputValue)
+    private static int Process(string input, int inputValue)
     {
         int[] data = input.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
             .Select(int.Parse).ToArray();

@@ -23,7 +23,7 @@ public class Day04 : IPuzzle
         [(-1, 1), (1, -1)]
     ];
 
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         var lines = input.ToLines()
             .Where(l => !string.IsNullOrWhiteSpace(l))
@@ -49,7 +49,7 @@ public class Day04 : IPuzzle
         return sum;
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         var lines = input.ToLines()
             .Where(l => !string.IsNullOrWhiteSpace(l))

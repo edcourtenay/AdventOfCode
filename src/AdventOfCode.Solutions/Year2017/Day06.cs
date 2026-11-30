@@ -3,7 +3,7 @@
 [Description("Memory Reallocation")]
 public class Day06 : IPuzzle
 {
-    public object Part1(string input)
+    public PuzzleResult Part1(string input)
     {
         var banks = input.Split(' ', '\t')
             .Select(int.Parse)
@@ -12,7 +12,7 @@ public class Day06 : IPuzzle
         return Process(banks).Count;
     }
 
-    public object Part2(string input)
+    public PuzzleResult Part2(string input)
     {
         var banks = input.Split(' ', '\t')
             .Select(int.Parse)
