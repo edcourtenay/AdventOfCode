@@ -289,8 +289,8 @@ Implementation notes:
 - `ConsoleReporter`: golden-string assertions on `TestConsole` output, including a result
   containing `[` / `]` (regression for the escaping fix).
 - `ExpectedResults`: cached second read; missing-resource exception; malformed JSON behaviour.
-- Keep existing 422-test suite green (excluding the known `Microsoft.Z3` arm64 environment
-  failure — see below).
+- Keep existing 422-test suite green (a `Microsoft.Z3` arm64 environment failure existed at the
+  time — since resolved, see below).
 
 ## 7. Risks and non-goals
 
@@ -299,15 +299,17 @@ Implementation notes:
 - **Phase 3 touches ~400 puzzle files**; do it as a separate, mechanical commit after Phase 2 is
   merged, and verify with the full suite.
 - Non-goal: changing puzzle implementations, the source generator contract, or the CLI surface.
-- Known environment issue: `Year2025/Day10Tests.Part2Test` fails on macOS arm64 because
-  `Microsoft.Z3.dll` (4.11.2 and 4.12.2 alike) is x64-only. Unrelated to this refactor; the
-  4.11.2 pin is intentional for Linux (see commit `40c6f71`).
+- ~~Known environment issue: `Year2025/Day10Tests.Part2Test` fails on macOS arm64 because
+  `Microsoft.Z3.dll` (4.11.2 and 4.12.2 alike) is x64-only.~~ **Resolved**: the `Microsoft.Z3`
+  package was replaced with `Z3.Multiplatform` 4.12.2, which ships native binaries for all RIDs
+  (`osx-arm64`, `linux-arm64`, …) and an AnyCPU managed assembly. This also removed the x64
+  platform auto-detection in Rider that broke test runs on Apple Silicon.
 
 ## 8. Acceptance criteria
 
 - [x] `dotnet build -c Release` clean (0 warnings).
-- [x] `dotnet test` green — 441 passed / 1 skipped / 1 failed (the Z3 arm64 environment failure);
-      21 of those are new Phase 2 tests.
+- [x] `dotnet test` green — **442 passed / 1 skipped / 0 failed** (after the `Z3.Multiplatform`
+      swap; 21 of those are new Phase 2 tests).
 - [x] `dotnet run --year 2025 --day 12` output visually unchanged.
 - [x] Result containing `[`/`]` renders literally (unit-tested).
 - [x] `Application` has a single responsibility; no static `AnsiConsole` calls in it.
