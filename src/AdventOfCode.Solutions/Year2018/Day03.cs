@@ -38,7 +38,7 @@ public partial class Day03 : IPuzzle
                 }
                 else
                 {
-                    dict[pos] = [..new[] { claim.Id }];
+                    dict[pos] = [claim.Id];
                 }
             }
         }

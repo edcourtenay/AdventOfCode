@@ -52,7 +52,7 @@ public class Day05 : IPuzzle
 
     public static readonly Func<string, bool> HasDisallowedSubstring = text =>
     {
-        var subs = new[] { "ab", "cd", "pq", "xy" };
+        string[] subs = ["ab", "cd", "pq", "xy"];
 
         return subs.Any(text.Contains);
     };

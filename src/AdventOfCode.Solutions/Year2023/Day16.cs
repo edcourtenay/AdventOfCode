@@ -47,7 +47,7 @@ public class Day16 : IPuzzle
     {
         var beams = new Queue<Beam>([start]);
         var pointsVisited = new HashSet<Point>();
-        var beamsVisited = new HashSet<Beam> { start };
+        HashSet<Beam> beamsVisited = [start];
 
         while (beams.TryDequeue(out var beam))
         {

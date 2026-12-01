@@ -5,7 +5,7 @@ public class Day08 : IPuzzle
 {
     public PuzzleResult Part1(string input)
     {
-        var lengths = new[] { 2, 4, 3, 7 };
+        int[] lengths = [2, 4, 3, 7];
 
         return input.ToLines().Select(ParseLine)
             .SelectMany(tuple => tuple.digit)

@@ -12,7 +12,7 @@ public class Day03 : IPuzzle
 
     public PuzzleResult Part2(string input)
     {
-        var gradients = new[] { (1, 1), (3, 1), (5, 1), (7, 1), (1, 2) };
+        (int, int)[] gradients = [(1, 1), (3, 1), (5, 1), (7, 1), (1, 2)];
 
         var charsEnumerable = input.ToLines(s => s.ToCharArray()).ToArray();
         IEnumerable<long> enumerable = gradients.Select(g => (long)(GetLocationContents(charsEnumerable, g).Count(c => c == '#')));

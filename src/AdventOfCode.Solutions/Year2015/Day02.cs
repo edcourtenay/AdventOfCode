@@ -49,7 +49,8 @@ public class Day02 : IPuzzle
     public int CalculateRibbon(Box box)
     {
         var (w, l, h) = box;
-        var a = new[] { w, l, h }.Order().ToArray();
+        int[] a = [w, l, h];
+        Array.Sort(a);
         return a[0] * 2 + a[1] * 2 + a[0] * a[1] * a[2];
     }
 }

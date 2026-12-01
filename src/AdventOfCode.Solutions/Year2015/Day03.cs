@@ -23,7 +23,7 @@ public class Day03 : IPuzzle
     {
         var santa = Point.Zero;
         var robot = Point.Zero;
-        var positions = new HashSet<Point> { santa, robot };
+        HashSet<Point> positions = [santa, robot];
         
         using var enumerator = input.Select(ParseChar).GetEnumerator();
         while (enumerator.MoveNext())
