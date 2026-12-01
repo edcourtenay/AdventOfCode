@@ -6,7 +6,7 @@ public class Day01 : IPuzzle
     public PuzzleResult Part1(string input)
     {
         return input
-            .ToLines(int.Parse)
+            .ParseLines<int>()
             .Pairwise()
             .Count(tuple => tuple.Second > tuple.First);
     }
@@ -14,7 +14,7 @@ public class Day01 : IPuzzle
     public PuzzleResult Part2(string input)
     {
         return input
-            .ToLines(int.Parse)
+            .ParseLines<int>()
             .SlidingWindow(3)
             .Select(ints => ints.Sum())
             .Pairwise()

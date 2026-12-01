@@ -14,6 +14,9 @@ All classes live in the `AdventOfCode.Solutions.Extensions` namespace.
   - `ToLines()` - Splits string into lines (handles `\n`, `\r`, and `\r\n`)
   - `ToLines<T>(Func<string, T>)` - Parses each line using selector
   - `ToLines<TResult>(Func<string, int, TResult>)` - Parses lines with index
+  - `ParseLines<T>()` - Parses each line as `T` via `ISpanParsable<T>` (eager, no per-line string allocation)
+  - `ParseLines<T>(SpanFunc<T>)` - Projects each line's `ReadOnlySpan<char>` to a value (eager, allocation-free)
+- **Types**: `SpanFunc<TResult>` - span-based selector delegate; required because `Func<T, TResult>` cannot accept a ref struct parameter
 
 #### 2. **ChunkingExtensions.cs**
 - **Purpose**: Breaking sequences into chunks

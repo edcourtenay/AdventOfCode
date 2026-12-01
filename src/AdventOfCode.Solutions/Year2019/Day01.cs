@@ -5,14 +5,14 @@ public class Day01 : IPuzzle
 {
     public PuzzleResult Part1(string input)
     {
-        return input.ToLines(int.Parse)
+        return input.ParseLines<int>()
             .SelectMany(i => FuelWeights(i, false))
             .Sum();
     }
 
     public PuzzleResult Part2(string input)
     {
-        return input.ToLines(int.Parse)
+        return input.ParseLines<int>()
             .SelectMany(i => FuelWeights(i, true))
             .Sum();
     }

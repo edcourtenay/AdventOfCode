@@ -123,5 +123,86 @@ public class StringExtensionsTest
         
         act.Should().Throw<ArgumentNullException>();
     }
+
+    [Fact(DisplayName = "ParseLines should parse each line from a span without allocating line strings")]
+    public void ParseLinesBasicTest()
+    {
+        var numbers = "1\n2\n3".ParseLines<int>();
+
+        numbers.Should().Equal(1, 2, 3);
+    }
+
+    [Fact(DisplayName = "ParseLines should handle CRLF")]
+    public void ParseLinesCRLFTest()
+    {
+        "10\r\n20\r\n30".ParseLines<int>().Should().Equal(10, 20, 30);
+    }
+
+    [Fact(DisplayName = "ParseLines should handle CR")]
+    public void ParseLinesCRTest()
+    {
+        "10\r20\r30".ParseLines<int>().Should().Equal(10, 20, 30);
+    }
+
+    [Fact(DisplayName = "ParseLines should handle mixed line endings")]
+    public void ParseLinesMixedEndingsTest()
+    {
+        "1\n2\r\n3\r4".ParseLines<int>().Should().Equal(1, 2, 3, 4);
+    }
+
+    [Fact(DisplayName = "ParseLines should preserve empty lines")]
+    public void ParseLinesEmptyLinesTest()
+    {
+        "a\n\nbc".ParseLines(line => line.Length).Should().Equal(1, 0, 2);
+    }
+
+    [Fact(DisplayName = "ParseLines should handle empty string")]
+    public void ParseLinesEmptyStringTest()
+    {
+        "".ParseLines(line => line.Length).Should().BeEmpty();
+    }
+
+    [Fact(DisplayName = "ParseLines should not produce an empty line for a trailing newline")]
+    public void ParseLinesTrailingNewlineTest()
+    {
+        "1\n2\n".ParseLines<int>().Should().Equal(1, 2);
+    }
+
+    [Theory(DisplayName = "ParseLines should match ToLines for every line-ending style")]
+    [InlineData("line1\nline2\nline3")]
+    [InlineData("line1\r\nline2\r\nline3")]
+    [InlineData("line1\rline2\rline3")]
+    [InlineData("line1\n\nline3")]
+    [InlineData("")]
+    [InlineData("line1\nline2\n")]
+    [InlineData("\r\n")]
+    [InlineData("\n")]
+    [InlineData("a\r\n\r\nb")]
+    [InlineData("single line")]
+    public void ParseLinesMatchesToLinesTest(string input)
+    {
+        var expected = input.ToLines().ToList();
+        var actual = input.ParseLines(line => line.ToString());
+
+        actual.Should().Equal(expected);
+    }
+
+    [Fact(DisplayName = "ParseLines should throw if selector is null")]
+    public void ParseLinesNullSelectorTest()
+    {
+        var act = () => "line1\nline2".ParseLines((SpanFunc<int>)null!);
+
+        act.Should().Throw<ArgumentNullException>()
+            .WithParameterName("selector");
+    }
+
+    [Fact(DisplayName = "ParseLines should throw if input is null")]
+    public void ParseLinesNullInputTest()
+    {
+        string? input = null;
+        var act = () => input!.ParseLines<int>();
+
+        act.Should().Throw<ArgumentNullException>();
+    }
 }
 

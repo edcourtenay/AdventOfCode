@@ -3,6 +3,15 @@ using System.Runtime.CompilerServices;
 namespace AdventOfCode.Solutions.Extensions;
 
 /// <summary>
+/// Projects a span of characters to a value. Used by span-based parsing APIs, because
+/// <see cref="Func{T,TResult}"/> cannot accept a <see cref="ReadOnlySpan{T}"/> parameter
+/// (ref structs cannot be used as generic type arguments).
+/// </summary>
+/// <typeparam name="TResult">The type produced by the projection.</typeparam>
+/// <param name="span">The characters to project.</param>
+public delegate TResult SpanFunc<out TResult>(ReadOnlySpan<char> span);
+
+/// <summary>
 /// Provides extension methods for parsing strings into lines and converting them to typed sequences.
 /// </summary>
 public static class StringExtensions
@@ -62,6 +71,75 @@ public static class StringExtensions
                     start++; // Skip the \n in \r\n
                 }
             }
+        }
+
+        /// <summary>
+        /// Splits the string into lines and parses each line as <typeparamref name="T"/> using its
+        /// <see cref="ISpanParsable{T}"/> implementation, avoiding a string allocation per line.
+        /// </summary>
+        /// <typeparam name="T">The span-parsable type to parse each line as.</typeparam>
+        /// <param name="input">The string to split into lines.</param>
+        /// <returns>A list of the parsed values.</returns>
+        /// <exception cref="ArgumentNullException">Thrown when <paramref name="input"/> is <see langword="null"/>.</exception>
+        /// <remarks>
+        /// Line-splitting semantics match <see cref="ToLines()"/> exactly. Parsing uses the current
+        /// culture, matching <c>T.Parse(string)</c>.
+        /// </remarks>
+        public IReadOnlyList<T> ParseLines<T>() where T : ISpanParsable<T>
+        {
+            return input.ParseLines<T>(static line => T.Parse(line, null));
+        }
+
+        /// <summary>
+        /// Splits the string into lines and projects each line to a new value using a span-based
+        /// <paramref name="selector"/>, avoiding a string allocation per line.
+        /// </summary>
+        /// <typeparam name="T">The type of the projected values.</typeparam>
+        /// <param name="input">The string to split into lines.</param>
+        /// <param name="selector">A transform function that receives each line as a character span.</param>
+        /// <returns>
+        /// A list of values produced by applying <paramref name="selector"/> to each line of <paramref name="input"/>.
+        /// </returns>
+        /// <exception cref="ArgumentNullException">
+        /// Thrown when <paramref name="input"/> or <paramref name="selector"/> is <see langword="null"/>.
+        /// </exception>
+        /// <remarks>
+        /// Line-splitting semantics match <see cref="ToLines()"/> exactly, but lines are parsed eagerly —
+        /// spans cannot be yielded from an iterator — and no line strings are allocated. Prefer
+        /// <see cref="ParseLines{T}()"/> to parse each line as a single span-parsable value.
+        /// </remarks>
+        public IReadOnlyList<T> ParseLines<T>(SpanFunc<T> selector)
+        {
+            ArgumentNullException.ThrowIfNull(input);
+            ArgumentNullException.ThrowIfNull(selector);
+
+            var result = new List<T>();
+            var span = input.AsSpan();
+            var start = 0;
+
+            while (start < span.Length)
+            {
+                var lineBreakIndex = span[start..].IndexOfAny('\r', '\n');
+
+                if (lineBreakIndex == -1)
+                {
+                    result.Add(selector(span[start..]));
+                    break;
+                }
+
+                var absoluteIndex = start + lineBreakIndex;
+                result.Add(selector(span[start..absoluteIndex]));
+
+                start = absoluteIndex + 1;
+                if (absoluteIndex < span.Length - 1 &&
+                    span[absoluteIndex] == '\r' &&
+                    span[absoluteIndex + 1] == '\n')
+                {
+                    start++;
+                }
+            }
+
+            return result;
         }
 
         /// <summary>

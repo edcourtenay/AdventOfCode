@@ -15,7 +15,7 @@ public class Day01 : IPuzzle
 
     private static int Solve(string input, int width)
     {
-        var lines = input.ToLines(int.Parse).ToArray();
+        var lines = input.ParseLines<int>();
 
         return lines
             .Combinations(width)

@@ -4,11 +4,11 @@
 public class Day01 : IPuzzle
 {
     public PuzzleResult Part1(string input) =>
-        ((IEnumerable<int>)input.ToLines(int.Parse)).Sum();
+        input.ParseLines<int>().Sum();
 
     public PuzzleResult Part2(string input)
     {
-        var linkedList = new LinkedList<int>(input.ToLines(int.Parse));
+        var linkedList = new LinkedList<int>(input.ParseLines<int>());
         var set = new HashSet<int>();
         var sum = 0;
 

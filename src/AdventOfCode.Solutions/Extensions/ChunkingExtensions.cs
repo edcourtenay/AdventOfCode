@@ -46,10 +46,7 @@ public static class ChunkingExtensions
         /// <remarks>Equivalent to <see cref="ChunkBy"/> with <c>dropChunkSeparator: true</c>.</remarks>
         public IEnumerable<IEnumerable<T>> ToSequences(Func<T, bool> predicate)
         {
-            using var enumerator = source.GetEnumerator();
-
-            while (enumerator.MoveNext())
-                yield return TakeUntilPredicate(enumerator, predicate, dropSeparator: true).ToList();
+            return source.ChunkBy(predicate);
         }
     }
 
