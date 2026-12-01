@@ -7,8 +7,7 @@ public partial class Day04 : IPuzzle
 {
     public PuzzleResult Part1(string input)
     {
-        IEnumerable<string> passports = input.ToLines()
-            .ToSequences(string.IsNullOrEmpty)
+        IEnumerable<string> passports = input.ToLines().ChunkBy((Func<string, bool>)string.IsNullOrEmpty)
             .Select<IEnumerable<string>, string>(s => s.Aggregate<string, string>("", (s1, s2) => $"{s1} {s2}"));
 
         return passports.Count(IsValid);
@@ -16,8 +15,7 @@ public partial class Day04 : IPuzzle
 
     public PuzzleResult Part2(string input)
     {
-        IEnumerable<string> passports = input.ToLines()
-            .ToSequences(string.IsNullOrEmpty)
+        IEnumerable<string> passports = input.ToLines().ChunkBy((Func<string, bool>)string.IsNullOrEmpty)
             .Select<IEnumerable<string>, string>(s => s.Aggregate<string, string>("", (s1, s2) => $"{s1} {s2}"));
 
         return passports.Count(IsValid2);

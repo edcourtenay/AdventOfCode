@@ -32,22 +32,6 @@ public static class ChunkingExtensions
             while (enumerator.MoveNext())
                 yield return TakeUntilPredicate(enumerator, predicate, dropChunkSeparator).ToList();
         }
-
-        /// <summary>
-        /// Groups the elements of the sequence into subsequences, each terminated by an element
-        /// matching <paramref name="predicate"/> (the separator element is excluded).
-        /// </summary>
-        /// <typeparam name="T">The type of the elements of <paramref name="source"/>.</typeparam>
-        /// <param name="source">The sequence to split.</param>
-        /// <param name="predicate">A function that identifies subsequence-separating elements.</param>
-        /// <returns>
-        /// A sequence of subsequences, each materialized as a <see cref="List{T}"/>, with separators removed.
-        /// </returns>
-        /// <remarks>Equivalent to <see cref="ChunkBy"/> with <c>dropChunkSeparator: true</c>.</remarks>
-        public IEnumerable<IEnumerable<T>> ToSequences(Func<T, bool> predicate)
-        {
-            return source.ChunkBy(predicate);
-        }
     }
 
     /// <summary>

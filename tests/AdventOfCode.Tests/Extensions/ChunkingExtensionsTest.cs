@@ -65,7 +65,7 @@ public class ChunkingExtensionsTest
     public void ToSequencesTest()
     {
         string input = "line1\nline2\nline3";
-        var sequences = input.ToSequences(c => c == '\n').Select(s => new string(s.ToArray())).ToList();
+        var sequences = input.ChunkBy((Func<char, bool>)(c => c == '\n')).Select(s => new string(s.ToArray())).ToList();
         
         sequences.Should().HaveCount(3);
         sequences[0].Should().Be("line1");
@@ -77,7 +77,7 @@ public class ChunkingExtensionsTest
     public void ToSequencesEmptyLinesTest()
     {
         string input = "a\n\nb";
-        var sequences = input.ToSequences(c => c == '\n').Select(s => new string(s.ToArray())).ToList();
+        var sequences = input.ChunkBy((Func<char, bool>)(c => c == '\n')).Select(s => new string(s.ToArray())).ToList();
         
         sequences.Should().HaveCount(3);
         sequences[0].Should().Be("a");

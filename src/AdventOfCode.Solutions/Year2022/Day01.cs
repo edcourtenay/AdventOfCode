@@ -15,7 +15,7 @@ public class Day01 : IPuzzle
 
     private static int Solve(string input, int topCount)
     {
-        return input.ToLines().ToSequences(string.IsNullOrEmpty)
+        return input.ToLines().ChunkBy((Func<string, bool>)string.IsNullOrEmpty)
             .Select(set => set.Select(int.Parse).Sum())
             .OrderDescending().Take(topCount).Sum();
     }

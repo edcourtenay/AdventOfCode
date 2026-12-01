@@ -24,8 +24,7 @@ public partial class Day11 : IPuzzle
 
     private static Dictionary<int, Monkey> ParseMonkeys(string input)
     {
-        return input.ToLines()
-            .ToSequences(string.IsNullOrEmpty)
+        return input.ToLines().ChunkBy((Func<string, bool>)string.IsNullOrEmpty)
             .Select(ParseMonkey)
             .ToDictionary(m => m.Id, m => m);
     }

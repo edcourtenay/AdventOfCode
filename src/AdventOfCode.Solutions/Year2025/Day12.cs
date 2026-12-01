@@ -5,7 +5,7 @@ public class Day12 : IPuzzle
 {
     public PuzzleResult Part1(string input)
     {
-        var data = input.ToLines().ToSequences(string.IsNullOrWhiteSpace).ToArray();
+        var data = input.ToLines().ChunkBy((Func<string, bool>)string.IsNullOrWhiteSpace).ToArray();
         var regionData = data[^1];
         
         Dictionary<int, int> areas = ParsePresents(data);

@@ -11,8 +11,7 @@ public partial class Day05 : IPuzzle
 
     public static string ParseInput(string input, Action<Stack<char>[], int, int, int> movementStrategy)
     {
-        var dataSection = input.ToLines()
-            .ToSequences(string.IsNullOrEmpty).GetEnumerator();
+        var dataSection = input.ToLines().ChunkBy((Func<string, bool>)string.IsNullOrEmpty).GetEnumerator();
 
         dataSection.MoveNext();
         var stacks = ParseStacks(dataSection.Current);
