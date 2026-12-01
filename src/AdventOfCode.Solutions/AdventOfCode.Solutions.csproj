@@ -6,8 +6,4 @@
                           ReferenceOutputAssembly="false" />
     </ItemGroup>
 
-    <ItemGroup>
-      <PackageReference Include="Z3.Multiplatform" />
-    </ItemGroup>
-
 </Project>

@@ -81,6 +81,14 @@ public class ConsoleReporterTests
     }
 
     [Fact]
+    public void WriteSummaryShowsTotalTimeAcrossPuzzles()
+    {
+        _sut.WriteSummary(12, TimeSpan.FromMilliseconds(1234.56));
+
+        _console.Output.Should().Contain("Total").And.Contain("1.23s").And.Contain("12 puzzles");
+    }
+
+    [Fact]
     public void WriteHeaderShowsPuzzleDetails()
     {
         var puzzle = new PuzzleContainer

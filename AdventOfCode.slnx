@@ -1,0 +1,22 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+    <File Path=".gitignore" />
+    <File Path="Directory.Packages.props" />
+    <File Path="global.json" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/AdventOfCode.Solutions/AdventOfCode.Solutions.csproj" />
+    <Project Path="src/AdventOfCode.SourceGenerator/AdventOfCode.SourceGenerator.csproj" />
+    <Project Path="src/AdventOfCode/AdventOfCode.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/AdventOfCode.Solutions.Tests/AdventOfCode.Solutions.Tests.csproj" />
+    <Project Path="tests/AdventOfCode.Tests/AdventOfCode.Tests.csproj" />
+  </Folder>
+</Solution>

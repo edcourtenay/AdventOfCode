@@ -22,6 +22,8 @@ public sealed class Application(
             return;
         }
 
+        var totalElapsed = TimeSpan.Zero;
+
         foreach (var puzzle in puzzles)
         {
             var input = await downloader.ReadOrDownload(puzzle.Year, puzzle.Day, ct);
@@ -31,9 +33,16 @@ public sealed class Application(
 
             var part1 = runner.Run(p => p.Part1(input), puzzle.Puzzle, parameters.Iterations);
             reporter.WritePart(Part.One, part1, expected?.Part1, parameters.HideResults);
+            totalElapsed += part1.Elapsed;
 
             var part2 = runner.Run(p => p.Part2(input), puzzle.Puzzle, parameters.Iterations);
             reporter.WritePart(Part.Two, part2, expected?.Part2, parameters.HideResults);
+            totalElapsed += part2.Elapsed;
+        }
+
+        if (puzzles.Count > 1)
+        {
+            reporter.WriteSummary(puzzles.Count, totalElapsed);
         }
     }
 }

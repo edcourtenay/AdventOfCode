@@ -38,6 +38,9 @@ public sealed class ConsoleReporter(IAnsiConsole console)
         console.MarkupLine(line);
     }
 
+    public void WriteSummary(int puzzles, TimeSpan elapsed) =>
+        console.MarkupLine($"\n[bold]Total[/]: [bold]{GetTimeDisplay(elapsed).Trim()}[/] across {puzzles} puzzles");
+
     private static string DisplayText(PartValue value, bool hideResult) =>
         hideResult ? "" : Markup.Escape(value.Text);
 

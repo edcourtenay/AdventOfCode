@@ -402,6 +402,7 @@ FodyWeavers.xsd
 
 # JetBrains Rider
 *.sln.iml
+*.slnx.iml
 
 ##
 ## Visual studio for Mac

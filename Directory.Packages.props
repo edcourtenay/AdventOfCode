@@ -9,8 +9,6 @@
     <PackageVersion Include="Microsoft.Extensions.Hosting" Version="11.0.0" />
     <PackageVersion Include="Microsoft.Extensions.Http" Version="11.0.0" />
     <PackageVersion Include="Microsoft.Extensions.TimeProvider.Testing" Version="11.0.1" />
-    <!-- Z3.Multiplatform: ships native Z3 binaries for all RIDs (Microsoft.Z3 is x64-only) -->
-    <PackageVersion Include="Z3.Multiplatform" Version="4.12.2" />
     <PackageVersion Include="Spectre.Console" Version="0.57.2" />
     <PackageVersion Include="Spectre.Console.Testing" Version="0.57.2" />
     <PackageVersion Include="xunit.v3" Version="4.0.3" />
