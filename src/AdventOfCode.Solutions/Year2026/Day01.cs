@@ -1,3 +1,6 @@
+
+using System.Numerics;
+
 namespace AdventOfCode.Solutions.Year2026;
 
 [Description("Dusty Shed")]
@@ -5,20 +8,18 @@ public class Day01 : IPuzzle
 {
     public PuzzleResult Part1(string input)
     {
-        return PuzzleResult(input, Enumerable.OrderByDescending);
+        return Calculate<int>(input, Enumerable.OrderByDescending);
     }
     
     public PuzzleResult Part2(string input)
     {
-        return PuzzleResult(input, Enumerable.OrderBy);
+        return Calculate<int>(input, Enumerable.OrderBy);
     }
     
-    private static PuzzleResult PuzzleResult(string input, Func<IEnumerable<IGrouping<int, int>>, Func<IGrouping<int, int>, int>, IOrderedEnumerable<IGrouping<int, int>>> func)
+    private static T Calculate<T>(string input, Func<IEnumerable<IGrouping<T, T>>, Func<IGrouping<T, T>, int>, IOrderedEnumerable<IGrouping<T, T>>> func) where T : INumber<T>
     {
-        var sum = func(((int[])[.. input.ParseLines<int>()]).GroupBy(x => x), x => x.Count())
+        return func(input.ParseLines<T>().GroupBy(x => x), x => x.Count())
             .Take(3)
-            .Aggregate(1, (acc, item) => acc * item.Key);    
-        
-        return sum;
+            .Aggregate(T.One, (acc, item) => acc * item.Key);
     }
 }
