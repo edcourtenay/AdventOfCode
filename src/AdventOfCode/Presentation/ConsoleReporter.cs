@@ -74,6 +74,7 @@ public sealed class ConsoleReporter(IAnsiConsole console)
         {
             { TotalSeconds: >= 1 } => $"{elapsed.TotalSeconds:#,##0.00}s ",
             { TotalMilliseconds: >= 1 } => $"{elapsed.TotalMilliseconds:#,##0.00}ms",
-            _ => $"{elapsed.TotalMicroseconds:N0}μs"
+            { TotalMicroseconds: >= 1 } => $"{elapsed.TotalMicroseconds:N2}μs",
+            _ => $"{elapsed.TotalNanoseconds:N0}ns"
         };
 }

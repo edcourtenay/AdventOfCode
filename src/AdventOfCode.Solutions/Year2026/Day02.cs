@@ -11,12 +11,12 @@ public class Day02 : IPuzzle
 
     public PuzzleResult Part1(string input)
     {
-        return CalculateDistance(input.Trim());
+        return CalculateDistance(input);
     }
 
     public PuzzleResult Part2(string input)
     {
-        return CalculateDistance(RearrangeProgram(input.Trim()));
+        return CalculateDistance(RearrangeProgram(input));
     }
 
     private static PuzzleResult CalculateDistance(IEnumerable<char> input)

@@ -46,7 +46,7 @@ public class PuzzleRunnerTests
     }
 
     [Fact]
-    public void ReturnsAverageElapsedTimeAcrossIterations()
+    public void ReportsElapsedTimePerIteration()
     {
         var run = _sut.Run(
             _ =>
@@ -61,10 +61,53 @@ public class PuzzleRunnerTests
     }
 
     [Fact]
+    public void ReportsFastestBatchWhenEarlierBatchesAreSlower()
+    {
+        var first = true;
+
+        var run = _sut.Run(
+            _ =>
+            {
+                _time.Advance(first ? TimeSpan.FromMilliseconds(100) : TimeSpan.FromMilliseconds(10));
+                first = false;
+                return 42;
+            },
+            new StubPuzzle(),
+            3);
+
+        run.Elapsed.Should().Be(TimeSpan.FromMilliseconds(10));
+    }
+
+    [Fact]
+    public void ReportsSingleIterationTimeWhenRunOnce()
+    {
+        var run = _sut.Run(
+            _ =>
+            {
+                _time.Advance(TimeSpan.FromMilliseconds(10));
+                return 42;
+            },
+            new StubPuzzle(),
+            1);
+
+        run.Elapsed.Should().Be(TimeSpan.FromMilliseconds(10));
+    }
+
+    [Fact]
     public void ReturnsZeroElapsedForNotImplementedPart()
     {
         var run = _sut.Run(_ => throw new NotImplementedException(), new StubPuzzle(), 1);
 
         run.Elapsed.Should().Be(TimeSpan.Zero);
+    }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(-1)]
+    public void ThrowsForNonPositiveIterations(int iterations)
+    {
+        var act = () => _sut.Run(_ => 42, new StubPuzzle(), iterations);
+
+        act.Should().Throw<ArgumentOutOfRangeException>();
     }
 }

@@ -10,7 +10,8 @@ public class Day11 : IPuzzle
 
     public PuzzleResult Part2(string input)
     {
-        return SearchForNextPassword(Part1(input).ToString()!.ToCharArray());
+        var firstPassword = SearchForNextPassword(input.ToCharArray());
+        return SearchForNextPassword(firstPassword.ToCharArray());
     }
 
     private string SearchForNextPassword(char[] input)

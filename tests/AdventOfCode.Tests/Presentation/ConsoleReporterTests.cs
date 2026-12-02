@@ -65,6 +65,22 @@ public class ConsoleReporterTests
     }
 
     [Fact]
+    public void WritePartShowsMicrosecondsForSubMillisecondTiming()
+    {
+        _sut.WritePart(Part.One, new PartRun(new PartValue("42"), TimeSpan.FromMicroseconds(250)), "42", hideResult: false);
+
+        _console.Output.Should().Contain("250.00μs");
+    }
+
+    [Fact]
+    public void WritePartShowsNanosecondsForSubMicrosecondTiming()
+    {
+        _sut.WritePart(Part.One, new PartRun(new PartValue("42"), TimeSpan.FromTicks(5)), "42", hideResult: false);
+
+        _console.Output.Should().Contain("500ns");
+    }
+
+    [Fact]
     public void WritePartHidesResultWhenRequested()
     {
         _sut.WritePart(Part.One, new PartRun(new PartValue("42"), TimeSpan.Zero), "42", hideResult: true);

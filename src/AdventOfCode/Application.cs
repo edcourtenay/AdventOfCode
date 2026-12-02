@@ -26,7 +26,10 @@ public sealed class Application(
 
         foreach (var puzzle in puzzles)
         {
-            var input = await downloader.ReadOrDownload(puzzle.Year, puzzle.Day, ct);
+            // AoC inputs may end with a line break; strip it (and any CRs) before handing the
+            // input to a puzzle. Only line endings are removed: trailing spaces can be
+            // significant (e.g. the column pivot in 2025 day 6).
+            var input = (await downloader.ReadOrDownload(puzzle.Year, puzzle.Day, ct)).TrimEnd('\r', '\n');
             var expected = expectedResults.Get(puzzle.Year, puzzle.Day);
 
             reporter.WriteHeader(puzzle);

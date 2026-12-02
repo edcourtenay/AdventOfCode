@@ -21,10 +21,10 @@ public record ApplicationParameters : ICommandParameterSet
     [HasDefaultValue]
     public int? Day { get; init; }
 
-    [Option(Description = "Number of times to run each puzzle")]
+    [Option(Description = "Number of times to run each puzzle; timing reports the fastest of up to 10 batches")]
     [HasDefaultValue]
     [Range(1, int.MaxValue, ErrorMessage = "Iterations must be at least 1")]
-    public int Iterations { get; init; } = 1;
+    public int Iterations { get; init; } = 10;
 
     [Option(Description = "Hide results from runs")]
     public bool HideResults { get; init; } = false;
