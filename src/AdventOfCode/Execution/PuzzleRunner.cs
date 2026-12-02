@@ -14,44 +14,37 @@ public sealed class PuzzleRunner(TimeProvider timeProvider)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(iterations);
 
-        try
+        var batchCount = Math.Min(iterations, MaxBatches);
+        var baseSize = iterations / batchCount;
+        var extra = iterations % batchCount;
+
+        var fastest = TimeSpan.MaxValue;
+        PuzzleResult result = string.Empty;
+
+        for (var batch = 0; batch < batchCount; batch++)
         {
-            var batchCount = Math.Min(iterations, MaxBatches);
-            var baseSize = iterations / batchCount;
-            var extra = iterations % batchCount;
+            var size = baseSize + (batch < extra ? 1 : 0);
 
-            var fastest = TimeSpan.MaxValue;
-            PuzzleResult result = string.Empty;
-
-            for (var batch = 0; batch < batchCount; batch++)
+            var start = timeProvider.GetTimestamp();
+            for (var i = 0; i < size; i++)
             {
-                var size = baseSize + (batch < extra ? 1 : 0);
-
-                var start = timeProvider.GetTimestamp();
-                for (var i = 0; i < size; i++)
-                {
-                    result = part(puzzle);
-                }
-
-                var perIteration = timeProvider.GetElapsedTime(start) / size;
-                fastest = perIteration < fastest ? perIteration : fastest;
+                result = part(puzzle);
             }
 
-            return new PartRun(Classify(result), fastest);
+            var perIteration = timeProvider.GetElapsedTime(start) / size;
+            fastest = perIteration < fastest ? perIteration : fastest;
         }
-        catch (NotImplementedException)
-        {
-            return new PartRun(new NotImplemented(), TimeSpan.Zero);
-        }
+
+        return new PartRun(Classify(result), fastest);
     }
 
     private static PartOutcome Classify(PuzzleResult result) =>
         result switch
         {
-            string s when string.IsNullOrEmpty(s) => new Incomplete(),
             string s => new PartValue(s),
             int i => new PartValue(i.ToString()),
             long l => new PartValue(l.ToString()),
-            ulong u => new PartValue(u.ToString())
+            ulong u => new PartValue(u.ToString()),
+            PartStatus status => status
         };
 }

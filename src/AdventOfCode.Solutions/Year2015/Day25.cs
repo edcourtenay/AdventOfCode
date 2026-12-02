@@ -12,7 +12,7 @@ public partial class Day25 : IPuzzle
 
     public PuzzleResult Part2(string input)
     {
-        return string.Empty;
+        return new PartNotSet();
     }
 
     public long PartOne(string input) {

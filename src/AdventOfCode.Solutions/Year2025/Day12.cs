@@ -67,7 +67,7 @@ public class Day12 : IPuzzle
 
     public PuzzleResult Part2(string input)
     {
-        throw new NotImplementedException();
+        return new NotImplemented();
     }
 
     private record Region

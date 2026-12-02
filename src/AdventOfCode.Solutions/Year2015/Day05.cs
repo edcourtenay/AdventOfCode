@@ -15,7 +15,7 @@ public class Day05 : IPuzzle
 
     public PuzzleResult Part2(string input)
     {
-        return string.Empty;
+        return new NotImplemented();
     }
 
     public IEnumerable<string> Data(string input)

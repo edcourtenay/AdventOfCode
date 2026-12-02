@@ -15,12 +15,12 @@ public partial class Day07 : IPuzzle
         var linesHash = lines.ToLookup(x => x.Parent);
 
 
-        return string.Empty;
+        return new NotImplemented();
     }
 
     public PuzzleResult Part2(string input)
     {
-        return string.Empty;
+        return new NotImplemented();
     }
 
     public IEnumerable<(string Parent, string Child, int Quantity)> ParseInput(string input)

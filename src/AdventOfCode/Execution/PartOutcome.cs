@@ -1,9 +1,9 @@
-namespace AdventOfCode.Execution;
+using AdventOfCode.Solutions;
 
-public sealed record NotImplemented;
+namespace AdventOfCode.Execution;
 
 public sealed record Incomplete;
 
 public sealed record PartValue(string Text);
 
-public union PartOutcome(NotImplemented, Incomplete, PartValue);
+public union PartOutcome(PartStatus, Incomplete, PartValue);

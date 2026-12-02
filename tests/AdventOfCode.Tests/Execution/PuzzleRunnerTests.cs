@@ -1,4 +1,5 @@
 using AdventOfCode.Execution;
+using AdventOfCode.Solutions;
 
 using Microsoft.Extensions.Time.Testing;
 
@@ -28,11 +29,19 @@ public class PuzzleRunnerTests
     }
 
     [Fact]
-    public void ReturnsNotImplementedOutcomeForNotImplementedException()
+    public void ReturnsNotImplementedOutcomeForNotImplementedResult()
     {
-        var run = _sut.Run(_ => throw new NotImplementedException(), new StubPuzzle(), 1);
+        var run = _sut.Run(_ => new NotImplemented(), new StubPuzzle(), 1);
 
         run.Outcome.Value.Should().BeOfType<NotImplemented>();
+    }
+
+    [Fact]
+    public void ReturnsNotSetOutcomeForNotSetResult()
+    {
+        var run = _sut.Run(_ => new PartNotSet(), new StubPuzzle(), 1);
+
+        run.Outcome.Value.Should().BeOfType<PartNotSet>();
     }
 
     [Fact]
@@ -96,7 +105,7 @@ public class PuzzleRunnerTests
     [Fact]
     public void ReturnsZeroElapsedForNotImplementedPart()
     {
-        var run = _sut.Run(_ => throw new NotImplementedException(), new StubPuzzle(), 1);
+        var run = _sut.Run(_ => new NotImplemented(), new StubPuzzle(), 1);
 
         run.Elapsed.Should().Be(TimeSpan.Zero);
     }

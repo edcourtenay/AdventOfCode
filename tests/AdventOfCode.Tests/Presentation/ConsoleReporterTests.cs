@@ -65,6 +65,14 @@ public class ConsoleReporterTests
     }
 
     [Fact]
+    public void WritePartShowsNotSetWithoutTiming()
+    {
+        _sut.WritePart(Part.Two, new PartRun(new PartNotSet(), TimeSpan.Zero), null, hideResult: false);
+
+        _console.Lines.Should().ContainSingle().Which.Should().Be("\tPart 2: Not Set");
+    }
+
+    [Fact]
     public void WritePartShowsMicrosecondsForSubMillisecondTiming()
     {
         _sut.WritePart(Part.One, new PartRun(new PartValue("42"), TimeSpan.FromMicroseconds(250)), "42", hideResult: false);

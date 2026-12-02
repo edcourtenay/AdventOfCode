@@ -1,4 +1,5 @@
-﻿using AdventOfCode.Solutions.Year2020;
+﻿using AdventOfCode.Solutions;
+using AdventOfCode.Solutions.Year2020;
 
 namespace AdventOfCode.Solutions.Tests.Year2020;
 
@@ -26,6 +27,6 @@ public class Day07Tests : IClassFixture<Day07>
     [Fact]
     public void Part1Example()
     {
-        _sut.Part1(TestData).As<string>().Should().Be("");
+        _sut.Part1(TestData).Value.Should().BeOfType<NotImplemented>();
     }
 }

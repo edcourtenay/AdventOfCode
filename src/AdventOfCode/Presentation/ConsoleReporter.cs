@@ -10,6 +10,7 @@ public sealed class ConsoleReporter(IAnsiConsole console)
     private const string SuccessStatusIcon = "[green]✓[/]";
     private const string FailureStatusIcon = "[red]✕[/]";
     private const string NotImplementedText = "[purple]Not Implemented[/]";
+    private const string NotSetText = "[grey]Not Set[/]";
     private const string IncompleteText = "[red]Incomplete[/]";
     private const double SlowThresholdMilliseconds = 1000;
     private const double MediumThresholdMilliseconds = 500;
@@ -30,6 +31,7 @@ public sealed class ConsoleReporter(IAnsiConsole console)
 
         var line = run.Outcome switch
         {
+            PartNotSet => $"{label}: {NotSetText}",
             NotImplemented => $"{label}: {NotImplementedText}",
             Incomplete => $"{label}: {FormatTiming(run.Elapsed)} {IncompleteText} {StatusIcon(expected, run.Outcome)}",
             PartValue value => $"{label}: {FormatTiming(run.Elapsed)} [cyan]{DisplayText(value, hideResult)}[/] {StatusIcon(expected, run.Outcome)}"
@@ -47,6 +49,7 @@ public sealed class ConsoleReporter(IAnsiConsole console)
     private static string StatusIcon(string? expected, PartOutcome outcome) =>
         outcome switch
         {
+            PartNotSet => "",
             NotImplemented => "",
             Incomplete => expected is null ? UnknownStatusIcon : "",
             PartValue value => expected switch
