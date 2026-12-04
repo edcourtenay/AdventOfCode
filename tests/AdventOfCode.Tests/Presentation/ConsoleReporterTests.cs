@@ -38,25 +38,6 @@ public class ConsoleReporterTests
     }
 
     [Fact]
-    public void WritePartShowsIncompleteStatus()
-    {
-        _sut.WritePart(Part.One, new PartRun(new Incomplete(), TimeSpan.Zero), null, hideResult: false);
-
-        _console.Output.Should().Contain("Incomplete").And.Contain("‽");
-    }
-
-    [Fact]
-    public void WritePartShowsNoStatusForIncompleteWithExpectedResult()
-    {
-        _sut.WritePart(Part.One, new PartRun(new Incomplete(), TimeSpan.Zero), "42", hideResult: false);
-
-        _console.Output.Should().Contain("Incomplete")
-            .And.NotContain("✓")
-            .And.NotContain("✕")
-            .And.NotContain("‽");
-    }
-
-    [Fact]
     public void WritePartShowsNotImplementedWithoutTiming()
     {
         _sut.WritePart(Part.Two, new PartRun(new NotImplemented(), TimeSpan.Zero), null, hideResult: false);
@@ -105,6 +86,32 @@ public class ConsoleReporterTests
     }
 
     [Fact]
+    public void WritePartShowsFailureForFailedPart()
+    {
+        _sut.WritePart(Part.One, new PartRun(new PartFailed(new InvalidOperationException("boom")), TimeSpan.Zero), null, hideResult: false);
+
+        _console.Output.Should().Contain("Failed").And.Contain("InvalidOperationException: boom");
+    }
+
+    [Fact]
+    public void WritePartShowsExceptionDetailsUnderneathFailedPart()
+    {
+        var error = CaptureException();
+
+        _sut.WritePart(Part.One, new PartRun(new PartFailed(error), TimeSpan.Zero), null, hideResult: false);
+
+        _console.Output.Should().Contain("System.InvalidOperationException: boom").And.Contain("   at ");
+    }
+
+    [Fact]
+    public void WritePartEscapesMarkupInFailureMessage()
+    {
+        _sut.WritePart(Part.One, new PartRun(new PartFailed(new Exception("Expected [42]")), TimeSpan.Zero), null, hideResult: false);
+
+        _console.Output.Should().Contain("Expected [42]");
+    }
+
+    [Fact]
     public void WriteSummaryShowsTotalTimeAcrossPuzzles()
     {
         _sut.WriteSummary(12, TimeSpan.FromMilliseconds(1234.56));
@@ -142,5 +149,25 @@ public class ConsoleReporterTests
         _sut.WriteNoPuzzles(9999, null);
 
         _console.Output.Should().Contain("No puzzles found for year 9999.");
+    }
+
+    [Fact]
+    public void WriteInputErrorShowsYearDayAndReason()
+    {
+        _sut.WriteInputError(new InputError.Unavailable(2026, 4, "404 (Not Found)"));
+
+        _console.Output.Should().Contain("Could not load input for 2026 day 04").And.Contain("404 (Not Found)");
+    }
+
+    private static Exception CaptureException()
+    {
+        try
+        {
+            throw new InvalidOperationException("boom");
+        }
+        catch (Exception exception)
+        {
+            return exception;
+        }
     }
 }

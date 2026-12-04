@@ -26,9 +26,18 @@ public sealed class PuzzleRunner(TimeProvider timeProvider)
             var size = baseSize + (batch < extra ? 1 : 0);
 
             var start = timeProvider.GetTimestamp();
-            for (var i = 0; i < size; i++)
+            try
             {
-                result = part(puzzle);
+                for (var i = 0; i < size; i++)
+                {
+                    result = part(puzzle);
+                }
+            }
+            catch (Exception exception) when (exception is not OperationCanceledException)
+            {
+                // Report the failure as a part outcome instead of letting it abort the run,
+                // so one broken solution doesn't stop the remaining puzzles.
+                return new PartRun(new PartFailed(exception), TimeSpan.Zero);
             }
 
             var perIteration = timeProvider.GetElapsedTime(start) / size;

@@ -21,14 +21,6 @@ public class PuzzleRunnerTests
     }
 
     [Fact]
-    public void ReturnsIncompleteOutcomeForEmptyStringResult()
-    {
-        var run = _sut.Run(_ => "", new StubPuzzle(), 1);
-
-        run.Outcome.Value.Should().BeOfType<Incomplete>();
-    }
-
-    [Fact]
     public void ReturnsNotImplementedOutcomeForNotImplementedResult()
     {
         var run = _sut.Run(_ => new NotImplemented(), new StubPuzzle(), 1);
@@ -42,6 +34,49 @@ public class PuzzleRunnerTests
         var run = _sut.Run(_ => new PartNotSet(), new StubPuzzle(), 1);
 
         run.Outcome.Value.Should().BeOfType<PartNotSet>();
+    }
+
+    [Fact]
+    public void ReturnsFailedOutcomeWhenPuzzleThrows()
+    {
+        var error = new InvalidOperationException("boom");
+
+        var run = _sut.Run(_ => throw error, new StubPuzzle(), 1);
+
+        run.Outcome.Value.Should().BeOfType<PartFailed>().Which.Error.Should().BeSameAs(error);
+    }
+
+    [Fact]
+    public void ReportsZeroElapsedForFailedPart()
+    {
+        var run = _sut.Run(_ => throw new InvalidOperationException("boom"), new StubPuzzle(), 1);
+
+        run.Elapsed.Should().Be(TimeSpan.Zero);
+    }
+
+    [Fact]
+    public void StopsRunningAfterFirstFailure()
+    {
+        var calls = 0;
+
+        _sut.Run(
+            _ =>
+            {
+                calls++;
+                throw new InvalidOperationException("boom");
+            },
+            new StubPuzzle(),
+            5);
+
+        calls.Should().Be(1);
+    }
+
+    [Fact]
+    public void PropagatesCancellationFromPuzzle()
+    {
+        var act = () => _sut.Run(_ => throw new OperationCanceledException(), new StubPuzzle(), 1);
+
+        act.Should().Throw<OperationCanceledException>();
     }
 
     [Fact]

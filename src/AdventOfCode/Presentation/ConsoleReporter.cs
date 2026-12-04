@@ -11,7 +11,6 @@ public sealed class ConsoleReporter(IAnsiConsole console)
     private const string FailureStatusIcon = "[red]✕[/]";
     private const string NotImplementedText = "[purple]Not Implemented[/]";
     private const string NotSetText = "[grey]Not Set[/]";
-    private const string IncompleteText = "[red]Incomplete[/]";
     private const double SlowThresholdMilliseconds = 1000;
     private const double MediumThresholdMilliseconds = 500;
 
@@ -25,6 +24,13 @@ public sealed class ConsoleReporter(IAnsiConsole console)
         console.MarkupLineInterpolated($"[yellow]No puzzles found for {target}.[/]");
     }
 
+    public void WriteInputError(InputError error) =>
+        console.MarkupLineInterpolated(error switch
+        {
+            InputError.Unavailable unavailable =>
+                $"[red]Could not load input for {unavailable.Year:0000} day {unavailable.Day:00}: {unavailable.Reason}[/]"
+        });
+
     public void WritePart(Part part, PartRun run, string? expected, bool hideResult)
     {
         var label = $"\t[bold]Part {(int)part}[/]";
@@ -33,25 +39,41 @@ public sealed class ConsoleReporter(IAnsiConsole console)
         {
             PartNotSet => $"{label}: {NotSetText}",
             NotImplemented => $"{label}: {NotImplementedText}",
-            Incomplete => $"{label}: {FormatTiming(run.Elapsed)} {IncompleteText} {StatusIcon(expected, run.Outcome)}",
-            PartValue value => $"{label}: {FormatTiming(run.Elapsed)} [cyan]{DisplayText(value, hideResult)}[/] {StatusIcon(expected, run.Outcome)}"
+            PartValue value => $"{label}: {FormatTiming(run.Elapsed)} [cyan]{DisplayText(value, hideResult)}[/] {StatusIcon(expected, run.Outcome)}",
+            PartFailed failure => $"{label}: {FormatFailure(failure)}"
         };
 
         console.MarkupLine(line);
+
+        if (run.Outcome is PartFailed failed)
+        {
+            WriteExceptionDetails(failed.Error);
+        }
     }
 
     public void WriteSummary(int puzzles, TimeSpan elapsed) =>
         console.MarkupLine($"\n[bold]Total[/]: [bold]{GetTimeDisplay(elapsed).Trim()}[/] across {puzzles} puzzles");
 
+    private void WriteExceptionDetails(Exception error)
+    {
+        foreach (var traceLine in error.ToString().Split('\n'))
+        {
+            console.MarkupLine($"\t[dim]{Markup.Escape(traceLine.TrimEnd('\r'))}[/]");
+        }
+    }
+
     private static string DisplayText(PartValue value, bool hideResult) =>
         hideResult ? "" : Markup.Escape(value.Text);
+
+    private static string FormatFailure(PartFailed failure) =>
+        $"[red]Failed: {Markup.Escape(failure.Error.GetType().Name)}: {Markup.Escape(failure.Error.Message)}[/]";
 
     private static string StatusIcon(string? expected, PartOutcome outcome) =>
         outcome switch
         {
             PartNotSet => "",
             NotImplemented => "",
-            Incomplete => expected is null ? UnknownStatusIcon : "",
+            PartFailed => "",
             PartValue value => expected switch
             {
                 null => UnknownStatusIcon,

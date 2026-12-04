@@ -10,6 +10,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 
 using Spectre.Console;
@@ -26,6 +27,9 @@ builder.Host
     //     });
     //     logging.AddDebug();
     // })
+    // The HttpClient request lifecycle logs are noise for a CLI; the downloader
+    // reports its own progress message instead.
+    .ConfigureLogging(logging => logging.AddFilter("System.Net.Http.HttpClient", LogLevel.Warning))
     .ConfigureAppConfiguration(config =>
     {
         config.AddJsonFile("appsettings.json", optional: true);

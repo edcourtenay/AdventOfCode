@@ -1,4 +1,6 @@
-﻿using Microsoft.Extensions.FileProviders;
+﻿using EdCourtenay.ROP;
+
+using Microsoft.Extensions.FileProviders;
 using Microsoft.Extensions.FileProviders.Physical;
 using Microsoft.Extensions.Logging;
 
@@ -15,7 +17,14 @@ public partial class InputDownloader
         _logger = logger;
     }
 
-    public async Task<string> ReadOrDownload(int year, int day, CancellationToken ct = default)
+    public async Task<Result<string, InputError>> ReadOrDownload(int year, int day, CancellationToken ct = default)
+    {
+        return await Result.TryAsync(
+            () => ReadOrDownloadCore(year, day, ct),
+            exception => ToInputError(year, day, exception));
+    }
+
+    private async Task<string> ReadOrDownloadCore(int year, int day, CancellationToken ct)
     {
         PhysicalFileProvider provider = new(AppContext.BaseDirectory,
             ExclusionFilters.Hidden | ExclusionFilters.System);
@@ -28,20 +37,19 @@ public partial class InputDownloader
         IFileInfo fileInfo = provider.GetFileInfo(inputFile);
         if (fileInfo.Exists)
         {
-            LogInputFileFileAlreadyExists(fileInfo.PhysicalPath!);
             using StreamReader reader = new(fileInfo.CreateReadStream());
             return await reader.ReadToEndAsync(ct);
         }
 
-        LogDownloadingInputFileFile(fileInfo.PhysicalPath!);
+        LogDownloadingPuzzleInput(year, day);
         string content = await _client.GetStringAsync($"/{year}/day/{day}/input", ct);
         await File.WriteAllTextAsync(fileInfo.PhysicalPath!, content, ct);
         return content;
     }
 
-    [LoggerMessage(LogLevel.Debug, "Input file {File} already exists")]
-    partial void LogInputFileFileAlreadyExists(string file);
+    private static InputError ToInputError(int year, int day, Exception exception) =>
+        new InputError.Unavailable(year, day, exception.Message);
 
-    [LoggerMessage(LogLevel.Debug, "Downloading input file {File}")]
-    partial void LogDownloadingInputFileFile(string file);
+    [LoggerMessage(LogLevel.Information, "Downloading puzzle input for Year {year} Day {day}")]
+    partial void LogDownloadingPuzzleInput(int year, int day);
 }
