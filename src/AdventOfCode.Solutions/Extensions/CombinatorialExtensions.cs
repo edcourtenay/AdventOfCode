@@ -1,7 +1,7 @@
 namespace AdventOfCode.Solutions.Extensions;
 
 /// <summary>
-/// Provides combinatorial extension methods: generating combinations and permutations of a sequence.
+/// Provides combinatorial extension methods: generating combinations, permutations and arrangements of a sequence.
 /// </summary>
 public static class CombinatorialExtensions
 {
@@ -25,8 +25,8 @@ public static class CombinatorialExtensions
         public IEnumerable<IEnumerable<T>> Combinations(int width)
         {
             ArgumentOutOfRangeException.ThrowIfLessThan(width, 1);
-
-            var arr = source as T[] ?? source.ToArray();
+            
+            var arr = source as T[] ?? [.. source];
 
             return GenerateCombinations(arr.Length, width)
                 .Select(indexes => indexes.Select(i => arr[i - 1]));
@@ -74,7 +74,7 @@ public static class CombinatorialExtensions
         /// </remarks>
         public IEnumerable<T[]> Permutations()
         {
-            var array = source as T[] ?? source.ToArray();
+            var array = source as T[] ?? [.. source];
             return GeneratePermutations(array, 0);
 
             static IEnumerable<T[]> GeneratePermutations(T[] array, int i)
@@ -95,6 +95,88 @@ public static class CombinatorialExtensions
                     (array[i], array[j]) = (array[j], array[i]);
                 }
             }
+        }
+
+        /// <summary>
+        /// Generates every unique arrangement (ordered selection) of the sequence with a length from
+        /// <paramref name="minLength"/> to <paramref name="maxLength"/> inclusive, without repetition
+        /// and deduplicated by value.
+        /// </summary>
+        /// <typeparam name="T">The type of the elements of <paramref name="source"/>.</typeparam>
+        /// <param name="source">The sequence to draw from. It is materialized once.</param>
+        /// <param name="minLength">
+        /// The minimum arrangement length. Must be at least 0; a value of 0 includes the empty arrangement.
+        /// </param>
+        /// <param name="maxLength">
+        /// The maximum arrangement length, clamped to the number of elements in the source.
+        /// </param>
+        /// <returns>
+        /// All distinct sequences with a length between <paramref name="minLength"/> and
+        /// <paramref name="maxLength"/> (clamped to the source count), each an independent array.
+        /// When <paramref name="minLength"/> is 0, the empty arrangement is yielded first.
+        /// </returns>
+        /// <exception cref="ArgumentOutOfRangeException">
+        /// Thrown when <paramref name="minLength"/> is negative or <paramref name="maxLength"/> is less
+        /// than <paramref name="minLength"/>.
+        /// </exception>
+        /// <remarks>
+        /// Duplicate elements in the source produce duplicate arrangements, which are collapsed by value;
+        /// the internal deduplication set retains every yielded arrangement. The number of arrangements
+        /// grows factorially with the number of source elements.
+        /// </remarks>
+        public IEnumerable<T[]> Arrangements(int minLength, int maxLength)
+        {
+            ArgumentOutOfRangeException.ThrowIfNegative(minLength);
+            ArgumentOutOfRangeException.ThrowIfLessThan(maxLength, minLength);
+
+            var arr = source as T[] ?? [.. source];
+            var longest = Math.Min(maxLength, arr.Length);
+
+            return Enumerate();
+
+            IEnumerable<T[]> Enumerate()
+            {
+                var seen = new HashSet<T[]>(SequenceComparer<T>.Default);
+
+                if (minLength == 0)
+                {
+                    yield return [];
+                }
+
+                for (var width = Math.Max(minLength, 1); width <= longest; width++)
+                {
+                    foreach (var combination in arr.Combinations(width))
+                    {
+                        foreach (var permutation in combination.Permutations())
+                        {
+                            if (seen.Add(permutation))
+                            {
+                                yield return permutation;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    private sealed class SequenceComparer<T> : IEqualityComparer<T[]>
+    {
+        public static readonly SequenceComparer<T> Default = new();
+
+        public bool Equals(T[]? x, T[]? y) =>
+            ReferenceEquals(x, y) || (x is not null && y is not null && x.SequenceEqual(y));
+
+        public int GetHashCode(T[] array)
+        {
+            var hash = new HashCode();
+
+            foreach (var item in array)
+            {
+                hash.Add(item);
+            }
+
+            return hash.ToHashCode();
         }
     }
 }

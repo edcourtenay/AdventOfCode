@@ -144,5 +144,130 @@ public class CombinatorialExtensionsTest
         
         numbers.Should().Equal(original);
     }
+
+    [Fact(DisplayName = "Arrangements should generate all ordered selections between minimum and maximum length")]
+    public void ArrangementsRangeTest()
+    {
+        int[] numbers = [1, 2, 3];
+        int[][] expected =
+        [
+            [1], [2], [3],
+            [1, 2], [1, 3], [2, 1], [2, 3], [3, 1], [3, 2]
+        ];
+
+        var arrangements = numbers.Arrangements(1, 2).ToList();
+
+        arrangements.Should().BeEquivalentTo(expected);
+    }
+
+    [Fact(DisplayName = "Arrangements should collapse duplicate selections from a source with duplicates")]
+    public void ArrangementsDuplicateSourceTest()
+    {
+        int[] numbers = [1, 2, 2];
+        int[][] expected =
+        [
+            [1], [2],
+            [1, 2], [2, 1], [2, 2]
+        ];
+
+        var arrangements = numbers.Arrangements(1, 2).ToList();
+
+        arrangements.Should().BeEquivalentTo(expected);
+    }
+
+    [Fact(DisplayName = "Arrangements should generate unique permutations of a repeated selection")]
+    public void ArrangementsRepeatedSelectionTest()
+    {
+        int[] numbers = [1, 1, 2];
+        int[][] expected =
+        [
+            [1, 1], [1, 2], [2, 1]
+        ];
+
+        var arrangements = numbers.Arrangements(2, 2).ToList();
+
+        arrangements.Should().BeEquivalentTo(expected);
+    }
+
+    [Fact(DisplayName = "Arrangements should include the empty arrangement when minimum length is zero")]
+    public void ArrangementsZeroMinimumTest()
+    {
+        int[] numbers = [1];
+        int[][] expected = [[], [1]];
+
+        var arrangements = numbers.Arrangements(0, 1).ToList();
+
+        arrangements.Should().BeEquivalentTo(expected);
+        arrangements[0].Should().BeEmpty();
+    }
+
+    [Fact(DisplayName = "Arrangements should clamp maximum length to the source count")]
+    public void ArrangementsClampsMaximumTest()
+    {
+        int[] numbers = [1, 2];
+        int[][] expected = [[1], [2], [1, 2], [2, 1]];
+
+        var arrangements = numbers.Arrangements(1, 5).ToList();
+
+        arrangements.Should().BeEquivalentTo(expected);
+    }
+
+    [Fact(DisplayName = "Arrangements should generate every length up to the source count")]
+    public void ArrangementsFullRangeTest()
+    {
+        int[] numbers = [1, 2, 3];
+
+        var arrangements = numbers.Arrangements(1, 3).ToList();
+
+        arrangements.Should().HaveCount(15); // 3 + 6 + 6
+    }
+
+    [Fact(DisplayName = "Arrangements should be empty when minimum length exceeds the source count")]
+    public void ArrangementsMinimumAboveCountTest()
+    {
+        int[] numbers = [1, 2];
+
+        var arrangements = numbers.Arrangements(3, 4).ToList();
+
+        arrangements.Should().BeEmpty();
+    }
+
+    [Fact(DisplayName = "Arrangements should handle an empty source")]
+    public void ArrangementsEmptySourceTest()
+    {
+        int[] numbers = [];
+
+        numbers.Arrangements(1, 2).Should().BeEmpty();
+
+        var arrangements = numbers.Arrangements(0, 0).ToList();
+        arrangements.Should().ContainSingle();
+        arrangements[0].Should().BeEmpty();
+    }
+
+    [Fact(DisplayName = "Arrangements should throw for an invalid length range")]
+    public void ArrangementsInvalidRangeTest()
+    {
+        int[] numbers = [1, 2, 3];
+
+        var act = () => numbers.Arrangements(-1, 2);
+        act.Should().Throw<ArgumentOutOfRangeException>();
+
+        act = () => numbers.Arrangements(2, 1);
+        act.Should().Throw<ArgumentOutOfRangeException>();
+    }
+
+    [Fact(DisplayName = "Arrangements should work with strings")]
+    public void ArrangementsWithStringsTest()
+    {
+        string[] letters = ["A", "B"];
+        string[][] expected =
+        [
+            ["A"], ["B"], ["A", "B"], ["B", "A"]
+        ];
+
+        var arrangements = letters.Arrangements(1, 2).ToList();
+
+        arrangements.Should().BeEquivalentTo(expected);
+    }
 }
 
